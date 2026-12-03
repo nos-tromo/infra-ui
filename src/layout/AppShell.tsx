@@ -65,8 +65,10 @@ export function AppShell({
     })
   }
 
+  // `relative overflow-clip`: an absolutely positioned element that escapes its scroller is cut off
+  // here instead of stretching the document, so the page can never scroll below the shell.
   return (
-    <div className="flex h-screen flex-col bg-chrome text-foreground">
+    <div className="relative flex h-screen flex-col overflow-clip bg-chrome text-foreground">
       <header className="flex h-12 items-center gap-3 px-4">
         {sidebar && (
           <button

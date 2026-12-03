@@ -2183,7 +2183,7 @@ function AppShell({
       return next;
     });
   };
-  return /* @__PURE__ */ jsxs18("div", { className: "flex h-screen flex-col bg-chrome text-foreground", children: [
+  return /* @__PURE__ */ jsxs18("div", { className: "relative flex h-screen flex-col overflow-clip bg-chrome text-foreground", children: [
     /* @__PURE__ */ jsxs18("header", { className: "flex h-12 items-center gap-3 px-4", children: [
       sidebar && /* @__PURE__ */ jsx32(
         "button",

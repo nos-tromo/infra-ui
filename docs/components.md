@@ -57,6 +57,13 @@ width of its own: it gets only the room the chrome leaves over, so a long
 purpose truncates into it instead of squeezing the title or the toggles.
 `AppHeader` has the same slot as `actions`.
 
+The shell fills the viewport and the page never scrolls past it (v0.28.1): its
+root is `relative overflow-clip`, so an absolutely positioned element with no
+positioned ancestor (an `sr-only` label, say) is cut off at the shell instead
+of stretching the document. Clipped is still lost from view, though, so give a
+scroller holding such elements `relative`: they then stay inside it and scroll
+with its content.
+
 ## SelectMenu
 
 The federation's value picker, and the reason `Select` is deprecated. A native
