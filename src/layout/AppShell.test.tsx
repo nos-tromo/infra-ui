@@ -36,6 +36,17 @@ test('children render inside the canvas main landmark', () => {
   expect(screen.getByRole('main')).toHaveTextContent('canvas-content')
 })
 
+test('the shell clips whatever escapes the canvas, so the page itself never scrolls', () => {
+  render(<AppShell title="t">x</AppShell>)
+  const main = screen.getByRole('main')
+  const shell = main.closest('.h-screen')
+  // `relative` makes the shell the containing block of an escaped absolute element, `overflow-clip`
+  // cuts it off and leaves the shell unscrollable even by script; either alone lets the page scroll.
+  expect(shell).toHaveClass('relative', 'overflow-clip')
+  // A positioned `main` would only move the leak: `main` itself would then scroll past its content.
+  expect(main).not.toHaveClass('relative')
+})
+
 test('sidebar renders with a working collapse toggle that persists', () => {
   render(
     <AppShell title="t" sidebar={<nav>side-nav</nav>}>
