@@ -1252,9 +1252,10 @@ function Banner({ className, variant, ...props }) {
 }
 
 // src/primitives/Divider.tsx
+import { Children } from "react";
 import { jsx as jsx21, jsxs as jsxs9 } from "react/jsx-runtime";
 function Divider({ className, children, ...props }) {
-  if (children === void 0 || children === null || children === false) {
+  if (Children.toArray(children).length === 0) {
     return /* @__PURE__ */ jsx21(
       "div",
       {

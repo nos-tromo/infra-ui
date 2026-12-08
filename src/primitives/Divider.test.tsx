@@ -37,3 +37,23 @@ test('passes its attributes to the root and merges className last', () => {
   expect(root).toHaveAttribute('data-kind', 'summary')
   expect(root?.className).toMatch(/my-2$/)
 })
+
+test.each([
+  ['null', null],
+  ['false', false],
+  ['true', true],
+  ['an array of nulls', [null, null]],
+])('%s counts as no label: the plain separator', (_name, value) => {
+  const { container } = render(<Divider>{value}</Divider>)
+  expect(screen.getByRole('separator')).toBeInTheDocument()
+  expect(rules(container)).toHaveLength(0)
+})
+
+test.each([
+  ['an empty string', ''],
+  ['an empty fragment', <></>],
+])('%s is still a label: two rules around nothing, no role', (_name, value) => {
+  const { container } = render(<Divider>{value}</Divider>)
+  expect(screen.queryByRole('separator')).toBeNull()
+  expect(rules(container)).toHaveLength(2)
+})

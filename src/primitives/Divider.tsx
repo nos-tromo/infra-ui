@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode } from 'react'
+import { Children, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from '../cn'
 
 export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
@@ -23,7 +23,7 @@ export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
  * @returns The rule, or the labelled rule.
  */
 export function Divider({ className, children, ...props }: DividerProps) {
-  if (children === undefined || children === null || children === false) {
+  if (Children.toArray(children).length === 0) {
     return (
       <div
         role="separator"

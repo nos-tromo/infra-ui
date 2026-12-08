@@ -3,7 +3,7 @@
 Props, keyboard maps and worked examples for the things that need more than a
 one-line description: `AppShell`, `SelectMenu`, `Menu`, where actions go
 (`SectionHeader`, `ActionBar`, `EmptyState`), the icon actions, the chat
-composer and user bubble, the context meter, the attachment tiles and the image
+composer and user bubble, the divider, the context meter, the attachment tiles and the image
 lightbox, `ForceGraph` and `PurposeBar`. The other primitives take a prop or two and are listed, with what
 each is for, in the top-level [README](../README.md#primitives), which also
 carries the install and the Tailwind wiring; this file is the detail behind it.
@@ -621,6 +621,7 @@ rules. For a section of a page, use a `Card` or a heading instead.
     Earlier messages summarised · 8 Dec 2026
   </DisclosureText>
 </Divider>
+{open && <div id="summary-text">The summary of the earlier messages.</div>}
 
 <Divider />
 ```
@@ -647,11 +648,12 @@ Accessibility: the two forms differ on purpose.
 
 Two rules:
 
-- **The label carries real words.** An empty label is not a use: pass no
-  `children` for a plain rule. An empty string still renders the labelled form,
-  with two rules around nothing and no role.
-- **`null`, `undefined` and `false` count as no label**, so
-  `<Divider>{cond && words}</Divider>` falls back to the plain separator.
+- **The label carries real words.** For a plain rule, pass no `children`. A
+  label that is empty still renders the labelled form: `''` and an empty
+  fragment (`<></>`) give two rules around nothing and no role.
+- **`null`, `undefined` and booleans count as no label**, also inside an array
+  (React's `Children.toArray` drops them), so `<Divider>{cond && words}</Divider>`
+  and `{a && x}{b && y}` with both false fall back to the plain separator.
 
 ## Attachment tiles and the image lightbox
 
