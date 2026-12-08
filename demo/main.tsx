@@ -15,6 +15,8 @@ import {
   CycleButton,
   FileList,
   DeleteButton,
+  DisclosureText,
+  Divider,
   DocumentsIcon,
   DownloadButton,
   EmptyState,
@@ -213,6 +215,7 @@ function Sink() {
   const [purposeRequired, setPurposeRequired] = useState(true)
   const [auditedOutcome, setAuditedOutcome] = useState('')
   const [chatDraft, setChatDraft] = useState('')
+  const [summaryOpen, setSummaryOpen] = useState(false)
   const [tiles, setTiles] = useState(INITIAL_TILES)
   const [openedTile, setOpenedTile] = useState('')
   // The picture at full view: a ready image tile's `onOpen` sets it and the
@@ -351,6 +354,23 @@ function Sink() {
               <AttachmentTile name="old-photo.png" kind="image" status="expired" size="md" />
             </div>
           </UserBubble>
+          {/* A boundary in the thread: the label is a control, the second divider is a bare rule. */}
+          <Divider>
+            <DisclosureText
+              expanded={summaryOpen}
+              controls="demo-summary"
+              onClick={() => setSummaryOpen((o) => !o)}
+            >
+              Earlier messages summarised · 8 Dec 2026
+            </DisclosureText>
+          </Divider>
+          {summaryOpen && (
+            <p id="demo-summary" className="text-xs text-muted-foreground">
+              The user asked for the minutes of a planning meeting; three dates were agreed and the
+              budget stayed open.
+            </p>
+          )}
+          <Divider />
           <p className="text-sm">The meeting agreed on three dates and left the budget open.</p>
           {/* sm tiles above the pill, never inside it: the pill rounds every
               button in it. Remove takes a tile out of this demo list. */}

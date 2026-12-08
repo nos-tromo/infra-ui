@@ -83,6 +83,7 @@ copies text to the clipboard) · `Card` (plain or tile-style with `title`/`capti
 options and type-ahead) · `Menu`/`MenuItem` (the action menu) ·
 `Select` (**deprecated** — a bare native `<select>`; prefer `SelectMenu`) ·
 `Badge` (neutral/accent/danger) · `Spinner` · `Banner` (info/danger) ·
+`Divider` (a boundary in a thread or list: a rule, or words between two rules) ·
 `ChatComposer` (a chat's message box: one pill with actions before and after
 the text) · `UserBubble` (what the user wrote, in the accent) ·
 `AttachmentTile` (an attached file: its picture or drawn kind, its state, remove) ·

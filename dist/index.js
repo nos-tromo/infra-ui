@@ -1251,11 +1251,40 @@ function Banner({ className, variant, ...props }) {
   return /* @__PURE__ */ jsx20("div", { role, className: cn(banner({ variant }), className), ...props });
 }
 
+// src/primitives/Divider.tsx
+import { Children } from "react";
+import { jsx as jsx21, jsxs as jsxs9 } from "react/jsx-runtime";
+function Divider({ className, children, ...props }) {
+  if (Children.toArray(children).length === 0) {
+    return /* @__PURE__ */ jsx21(
+      "div",
+      {
+        role: "separator",
+        "aria-orientation": "horizontal",
+        className: cn("h-px w-full bg-border", className),
+        ...props
+      }
+    );
+  }
+  return /* @__PURE__ */ jsxs9(
+    "div",
+    {
+      className: cn("flex w-full items-center gap-3 text-xs text-muted-foreground", className),
+      ...props,
+      children: [
+        /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", "data-part": "rule", className: "h-px min-w-6 flex-1 bg-border" }),
+        /* @__PURE__ */ jsx21("div", { className: "min-w-0 text-center", children }),
+        /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", "data-part": "rule", className: "h-px min-w-6 flex-1 bg-border" })
+      ]
+    }
+  );
+}
+
 // src/primitives/ChatComposer.tsx
 import { forwardRef as forwardRef11 } from "react";
-import { jsx as jsx21, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs10 } from "react/jsx-runtime";
 var ChatComposer = forwardRef11(
-  ({ start, end, boxClassName, className, rows = 1, ...props }, ref) => /* @__PURE__ */ jsxs9(
+  ({ start, end, boxClassName, className, rows = 1, ...props }, ref) => /* @__PURE__ */ jsxs10(
     "div",
     {
       className: cn(
@@ -1263,8 +1292,8 @@ var ChatComposer = forwardRef11(
         boxClassName
       ),
       children: [
-        start !== void 0 && /* @__PURE__ */ jsx21("div", { className: "flex shrink-0 items-center gap-1", children: start }),
-        /* @__PURE__ */ jsx21(
+        start !== void 0 && /* @__PURE__ */ jsx22("div", { className: "flex shrink-0 items-center gap-1", children: start }),
+        /* @__PURE__ */ jsx22(
           "textarea",
           {
             ref,
@@ -1276,7 +1305,7 @@ var ChatComposer = forwardRef11(
             ...props
           }
         ),
-        end !== void 0 && /* @__PURE__ */ jsx21("div", { className: "flex shrink-0 items-center gap-1", children: end })
+        end !== void 0 && /* @__PURE__ */ jsx22("div", { className: "flex shrink-0 items-center gap-1", children: end })
       ]
     }
   )
@@ -1284,9 +1313,9 @@ var ChatComposer = forwardRef11(
 ChatComposer.displayName = "ChatComposer";
 
 // src/primitives/UserBubble.tsx
-import { jsx as jsx22 } from "react/jsx-runtime";
+import { jsx as jsx23 } from "react/jsx-runtime";
 function UserBubble({ className, ...props }) {
-  return /* @__PURE__ */ jsx22(
+  return /* @__PURE__ */ jsx23(
     "div",
     {
       className: cn(
@@ -1301,7 +1330,7 @@ function UserBubble({ className, ...props }) {
 // src/primitives/AttachmentTile.tsx
 import { useId as useId3, useState as useState4 } from "react";
 import { cva as cva4 } from "class-variance-authority";
-import { Fragment as Fragment4, jsx as jsx23, jsxs as jsxs10 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx24, jsxs as jsxs11 } from "react/jsx-runtime";
 var KIND_ICONS = {
   image: ImageIcon,
   document: FileIcon,
@@ -1363,17 +1392,17 @@ function AttachmentTile({
   const showWarning = Boolean(warning?.trim()) && status === "ready";
   const describedBy = [hasDetail && detailId, hasMarker && markerId, showWarning && warningId].filter(Boolean).join(" ") || void 0;
   const big = size === "md";
-  const spinner = /* @__PURE__ */ jsx23(Spinner, { label, className: big ? "h-7 w-7" : "h-5 w-5" });
-  const failureMark = (iconClass) => /* @__PURE__ */ jsx23("span", { role: "img", "aria-label": label, title: label, className: "inline-flex text-danger", children: /* @__PURE__ */ jsx23(WarningIcon, { className: iconClass }) });
-  const badge2 = /* @__PURE__ */ jsx23(Badge, { className: "block max-w-full truncate", children: label });
-  const said = onOpen ? /* @__PURE__ */ jsx23("span", { id: markerId, className: "sr-only", children: label }) : null;
+  const spinner = /* @__PURE__ */ jsx24(Spinner, { label, className: big ? "h-7 w-7" : "h-5 w-5" });
+  const failureMark = (iconClass) => /* @__PURE__ */ jsx24("span", { role: "img", "aria-label": label, title: label, className: "inline-flex text-danger", children: /* @__PURE__ */ jsx24(WarningIcon, { className: iconClass }) });
+  const badge2 = /* @__PURE__ */ jsx24(Badge, { className: "block max-w-full truncate", children: label });
+  const said = onOpen ? /* @__PURE__ */ jsx24("span", { id: markerId, className: "sr-only", children: label }) : null;
   const Icon = KIND_ICONS[kind];
   let content;
   if (!row) {
-    const drawing = /* @__PURE__ */ jsx23(ImageIcon, { className: "h-6 w-6 text-muted-foreground" });
-    const stand = onOpen ? drawing : /* @__PURE__ */ jsx23("span", { role: "img", "aria-label": name, title: name, className: "inline-flex", children: drawing });
-    content = /* @__PURE__ */ jsxs10(Fragment4, { children: [
-      picture ? /* @__PURE__ */ jsx23(
+    const drawing = /* @__PURE__ */ jsx24(ImageIcon, { className: "h-6 w-6 text-muted-foreground" });
+    const stand = onOpen ? drawing : /* @__PURE__ */ jsx24("span", { role: "img", "aria-label": name, title: name, className: "inline-flex", children: drawing });
+    content = /* @__PURE__ */ jsxs11(Fragment4, { children: [
+      picture ? /* @__PURE__ */ jsx24(
         "img",
         {
           src: picture,
@@ -1382,63 +1411,63 @@ function AttachmentTile({
           onError: () => setFailedUrl(picture),
           className: "h-full w-full object-cover"
         }
-      ) : expired ? /* @__PURE__ */ jsxs10("span", { className: "flex max-w-full min-w-0 flex-col items-center gap-1 px-1", children: [
+      ) : expired ? /* @__PURE__ */ jsxs11("span", { className: "flex max-w-full min-w-0 flex-col items-center gap-1 px-1", children: [
         stand,
-        /* @__PURE__ */ jsx23("span", { id: markerId, className: "flex max-w-full min-w-0", children: badge2 })
+        /* @__PURE__ */ jsx24("span", { id: markerId, className: "flex max-w-full min-w-0", children: badge2 })
       ] }) : busy || failed ? (
         // No picture: the marker takes the drawing's place, so the two never stack.
-        /* @__PURE__ */ jsxs10("span", { className: "flex items-center justify-center", title: name, children: [
+        /* @__PURE__ */ jsxs11("span", { className: "flex items-center justify-center", title: name, children: [
           busy ? spinner : failureMark(big ? "h-7 w-7" : "h-5 w-5"),
           said,
-          !onOpen && /* @__PURE__ */ jsx23("span", { className: "sr-only", children: name })
+          !onOpen && /* @__PURE__ */ jsx24("span", { className: "sr-only", children: name })
         ] })
       ) : stand,
       picture && (busy || failed) && // A picture is veiled, so the marker reads on any of them.
-      /* @__PURE__ */ jsxs10("span", { className: "absolute inset-0 flex items-center justify-center bg-background/50", children: [
+      /* @__PURE__ */ jsxs11("span", { className: "absolute inset-0 flex items-center justify-center bg-background/50", children: [
         busy ? spinner : failureMark(big ? "h-7 w-7" : "h-5 w-5"),
         said
       ] }),
       showWarning && // No room for a line: the drawing alone, bottom left, clear of the remove cross.
-      /* @__PURE__ */ jsxs10(
+      /* @__PURE__ */ jsxs11(
         "span",
         {
           title: warning,
           className: "absolute bottom-1 left-1 inline-flex rounded-full bg-background p-0.5 text-warning",
           children: [
-            /* @__PURE__ */ jsx23(WarningIcon, { className: "h-3.5 w-3.5" }),
-            /* @__PURE__ */ jsx23("span", { id: warningId, className: "sr-only", children: warning })
+            /* @__PURE__ */ jsx24(WarningIcon, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsx24("span", { id: warningId, className: "sr-only", children: warning })
           ]
         }
       )
     ] });
   } else {
-    content = /* @__PURE__ */ jsxs10(Fragment4, { children: [
-      /* @__PURE__ */ jsx23(
+    content = /* @__PURE__ */ jsxs11(Fragment4, { children: [
+      /* @__PURE__ */ jsx24(
         "span",
         {
           className: cn(
             "flex size-10 shrink-0 items-center justify-center rounded-lg",
             expired ? "bg-muted text-muted-foreground" : "bg-primary/15 text-primary"
           ),
-          children: busy ? /* @__PURE__ */ jsxs10(Fragment4, { children: [
-            /* @__PURE__ */ jsx23(Spinner, { label, className: "h-5 w-5" }),
+          children: busy ? /* @__PURE__ */ jsxs11(Fragment4, { children: [
+            /* @__PURE__ */ jsx24(Spinner, { label, className: "h-5 w-5" }),
             said
-          ] }) : /* @__PURE__ */ jsx23(Icon, { className: "h-5 w-5" })
+          ] }) : /* @__PURE__ */ jsx24(Icon, { className: "h-5 w-5" })
         }
       ),
-      /* @__PURE__ */ jsxs10("span", { className: "flex min-w-0 flex-1 flex-col", children: [
-        /* @__PURE__ */ jsx23("span", { className: "truncate font-medium", title: name, children: name }),
-        hasDetail && /* @__PURE__ */ jsx23("span", { id: detailId, className: "truncate text-xs text-muted-foreground", children: detail }),
-        showWarning && /* @__PURE__ */ jsxs10("span", { title: warning, className: "flex min-w-0 items-center gap-1 text-xs text-warning", children: [
-          /* @__PURE__ */ jsx23(WarningIcon, { className: "h-3 w-3 shrink-0" }),
-          /* @__PURE__ */ jsx23("span", { id: warningId, className: "truncate", children: warning })
+      /* @__PURE__ */ jsxs11("span", { className: "flex min-w-0 flex-1 flex-col", children: [
+        /* @__PURE__ */ jsx24("span", { className: "truncate font-medium", title: name, children: name }),
+        hasDetail && /* @__PURE__ */ jsx24("span", { id: detailId, className: "truncate text-xs text-muted-foreground", children: detail }),
+        showWarning && /* @__PURE__ */ jsxs11("span", { title: warning, className: "flex min-w-0 items-center gap-1 text-xs text-warning", children: [
+          /* @__PURE__ */ jsx24(WarningIcon, { className: "h-3 w-3 shrink-0" }),
+          /* @__PURE__ */ jsx24("span", { id: warningId, className: "truncate", children: warning })
         ] })
       ] }),
-      failed && /* @__PURE__ */ jsxs10("span", { className: "flex shrink-0", children: [
+      failed && /* @__PURE__ */ jsxs11("span", { className: "flex shrink-0", children: [
         failureMark("h-5 w-5"),
         said
       ] }),
-      expired && /* @__PURE__ */ jsx23("span", { id: markerId, className: "flex max-w-[40%] min-w-0", children: badge2 })
+      expired && /* @__PURE__ */ jsx24("span", { id: markerId, className: "flex max-w-[40%] min-w-0", children: badge2 })
     ] });
   }
   const faceClass = cn(
@@ -1448,7 +1477,7 @@ function AttachmentTile({
     // the primary colour, and a ring in it would vanish.
     onOpen && "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   );
-  return /* @__PURE__ */ jsxs10(
+  return /* @__PURE__ */ jsxs11(
     "div",
     {
       "data-kind": kind,
@@ -1456,7 +1485,7 @@ function AttachmentTile({
       "data-size": size,
       className: cn("group/tile relative w-fit", className),
       children: [
-        onOpen ? /* @__PURE__ */ jsx23(
+        onOpen ? /* @__PURE__ */ jsx24(
           "button",
           {
             type: "button",
@@ -1467,8 +1496,8 @@ function AttachmentTile({
             className: faceClass,
             children: content
           }
-        ) : /* @__PURE__ */ jsx23("div", { "data-part": "face", className: faceClass, children: content }),
-        onRemove && /* @__PURE__ */ jsx23(
+        ) : /* @__PURE__ */ jsx24("div", { "data-part": "face", className: faceClass, children: content }),
+        onRemove && /* @__PURE__ */ jsx24(
           RemoveButton,
           {
             label: removeLabel ?? `Remove ${name}`,
@@ -1495,7 +1524,7 @@ import {
   useRef as useRef4
 } from "react";
 import { createPortal } from "react-dom";
-import { jsx as jsx24, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs12 } from "react/jsx-runtime";
 function OpenImageLightbox({
   src,
   alt,
@@ -1553,7 +1582,7 @@ function OpenImageLightbox({
   };
   const buttonClass = "rounded-full bg-muted/80";
   return createPortal(
-    /* @__PURE__ */ jsxs11(
+    /* @__PURE__ */ jsxs12(
       "dialog",
       {
         ref: dialogRef,
@@ -1564,13 +1593,13 @@ function OpenImageLightbox({
         onCancel,
         className: "fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none border-0 bg-background/95 p-0 text-foreground",
         children: [
-          /* @__PURE__ */ jsx24(
+          /* @__PURE__ */ jsx25(
             "div",
             {
               ref: stageRef,
               "data-part": "stage",
               className: "flex h-full w-full items-center justify-center p-4 pt-14",
-              children: /* @__PURE__ */ jsx24(
+              children: /* @__PURE__ */ jsx25(
                 "img",
                 {
                   src,
@@ -1580,10 +1609,10 @@ function OpenImageLightbox({
               )
             }
           ),
-          /* @__PURE__ */ jsxs11("div", { className: "absolute right-3 top-3 flex gap-1", children: [
+          /* @__PURE__ */ jsxs12("div", { className: "absolute right-3 top-3 flex gap-1", children: [
             downloadHref ? (
               // `download={undefined}` would cancel the attribute the link sets itself.
-              /* @__PURE__ */ jsx24(
+              /* @__PURE__ */ jsx25(
                 DownloadLink,
                 {
                   label: downloadLabel,
@@ -1592,7 +1621,7 @@ function OpenImageLightbox({
                   className: buttonClass
                 }
               )
-            ) : onDownload ? /* @__PURE__ */ jsx24(
+            ) : onDownload ? /* @__PURE__ */ jsx25(
               DownloadButton,
               {
                 label: downloadLabel,
@@ -1600,11 +1629,11 @@ function OpenImageLightbox({
                 className: buttonClass
               }
             ) : null,
-            /* @__PURE__ */ jsx24(
+            /* @__PURE__ */ jsx25(
               IconButton,
               {
                 ref: closeRef,
-                icon: /* @__PURE__ */ jsx24(XIcon, {}),
+                icon: /* @__PURE__ */ jsx25(XIcon, {}),
                 label: closeLabel,
                 onClick: () => onClose(),
                 className: buttonClass
@@ -1618,12 +1647,12 @@ function OpenImageLightbox({
   );
 }
 function ImageLightbox({ open, ...props }) {
-  return open ? /* @__PURE__ */ jsx24(OpenImageLightbox, { ...props }) : null;
+  return open ? /* @__PURE__ */ jsx25(OpenImageLightbox, { ...props }) : null;
 }
 ImageLightbox.displayName = "ImageLightbox";
 
 // src/primitives/ContextMeter.tsx
-import { jsx as jsx25, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs13 } from "react/jsx-runtime";
 function ContextMeter({
   value,
   label,
@@ -1633,7 +1662,7 @@ function ContextMeter({
   const fraction = Number.isNaN(value) ? 0 : Math.min(1, Math.max(0, value));
   const percent = Math.round(fraction * 100);
   const level = fraction >= warnAt ? "warn" : "normal";
-  return /* @__PURE__ */ jsx25(
+  return /* @__PURE__ */ jsx26(
     "span",
     {
       role: "meter",
@@ -1644,8 +1673,8 @@ function ContextMeter({
       title: label,
       "data-level": level,
       className: cn("inline-flex size-4.5 shrink-0", className),
-      children: /* @__PURE__ */ jsxs12("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className: "h-full w-full -rotate-90", children: [
-        /* @__PURE__ */ jsx25(
+      children: /* @__PURE__ */ jsxs13("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", className: "h-full w-full -rotate-90", children: [
+        /* @__PURE__ */ jsx26(
           "circle",
           {
             "data-part": "track",
@@ -1657,7 +1686,7 @@ function ContextMeter({
             className: "text-border"
           }
         ),
-        percent > 0 && /* @__PURE__ */ jsx25(
+        percent > 0 && /* @__PURE__ */ jsx26(
           "circle",
           {
             "data-part": "arc",
@@ -1679,22 +1708,22 @@ function ContextMeter({
 ContextMeter.displayName = "ContextMeter";
 
 // src/primitives/PageHeader.tsx
-import { jsx as jsx26, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs14 } from "react/jsx-runtime";
 function PageHeader({ title, caption, actions, className, ...props }) {
-  return /* @__PURE__ */ jsxs13("div", { className: cn("mb-6", className), ...props, children: [
-    /* @__PURE__ */ jsxs13("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-2", children: [
-      /* @__PURE__ */ jsx26("h1", { className: "text-2xl font-semibold", children: title }),
-      actions && /* @__PURE__ */ jsx26("div", { className: "ml-auto flex items-center gap-2", children: actions })
+  return /* @__PURE__ */ jsxs14("div", { className: cn("mb-6", className), ...props, children: [
+    /* @__PURE__ */ jsxs14("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-2", children: [
+      /* @__PURE__ */ jsx27("h1", { className: "text-2xl font-semibold", children: title }),
+      actions && /* @__PURE__ */ jsx27("div", { className: "ml-auto flex items-center gap-2", children: actions })
     ] }),
-    caption && /* @__PURE__ */ jsx26("p", { "data-testid": "pageheader-caption", className: "mt-1 text-sm text-muted-foreground", children: caption })
+    caption && /* @__PURE__ */ jsx27("p", { "data-testid": "pageheader-caption", className: "mt-1 text-sm text-muted-foreground", children: caption })
   ] });
 }
 
 // src/primitives/ActionBar.tsx
 import { forwardRef as forwardRef12 } from "react";
-import { jsx as jsx27 } from "react/jsx-runtime";
+import { jsx as jsx28 } from "react/jsx-runtime";
 var ActionBar = forwardRef12(
-  ({ className, ...props }, ref) => /* @__PURE__ */ jsx27(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx28(
     "div",
     {
       ref,
@@ -1706,9 +1735,9 @@ var ActionBar = forwardRef12(
 ActionBar.displayName = "ActionBar";
 
 // src/primitives/EmptyState.tsx
-import { jsx as jsx28, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs15 } from "react/jsx-runtime";
 function EmptyState({ action, className, children, ...props }) {
-  return /* @__PURE__ */ jsxs14(
+  return /* @__PURE__ */ jsxs15(
     "div",
     {
       className: cn(
@@ -1717,7 +1746,7 @@ function EmptyState({ action, className, children, ...props }) {
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsx28("div", { className: "text-sm text-muted-foreground", children }),
+        /* @__PURE__ */ jsx29("div", { className: "text-sm text-muted-foreground", children }),
         action
       ]
     }
@@ -1805,20 +1834,20 @@ function useTheme() {
 }
 
 // src/primitives/ThemeToggle.tsx
-import { jsx as jsx29, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs16 } from "react/jsx-runtime";
 var ICON_PROPS = {
   viewBox: "0 0 16 16",
   className: "h-4 w-4",
   "aria-hidden": true
 };
 var MODE_ICON = {
-  system: /* @__PURE__ */ jsxs15("svg", { ...ICON_PROPS, children: [
-    /* @__PURE__ */ jsx29("circle", { cx: "8", cy: "8", r: "6.25", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
-    /* @__PURE__ */ jsx29("path", { d: "M8 1.75a6.25 6.25 0 0 0 0 12.5Z", fill: "currentColor" })
+  system: /* @__PURE__ */ jsxs16("svg", { ...ICON_PROPS, children: [
+    /* @__PURE__ */ jsx30("circle", { cx: "8", cy: "8", r: "6.25", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+    /* @__PURE__ */ jsx30("path", { d: "M8 1.75a6.25 6.25 0 0 0 0 12.5Z", fill: "currentColor" })
   ] }),
-  light: /* @__PURE__ */ jsxs15("svg", { ...ICON_PROPS, children: [
-    /* @__PURE__ */ jsx29("circle", { cx: "8", cy: "8", r: "3.25", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
-    /* @__PURE__ */ jsx29(
+  light: /* @__PURE__ */ jsxs16("svg", { ...ICON_PROPS, children: [
+    /* @__PURE__ */ jsx30("circle", { cx: "8", cy: "8", r: "3.25", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+    /* @__PURE__ */ jsx30(
       "path",
       {
         d: "M8 .75v2.5M8 12.75v2.5M.75 8h2.5M12.75 8h2.5M2.87 2.87l1.77 1.77M11.36 11.36l1.77 1.77M13.13 2.87l-1.77 1.77M4.64 11.36l-1.77 1.77",
@@ -1829,7 +1858,7 @@ var MODE_ICON = {
       }
     )
   ] }),
-  dark: /* @__PURE__ */ jsx29("svg", { ...ICON_PROPS, children: /* @__PURE__ */ jsx29(
+  dark: /* @__PURE__ */ jsx30("svg", { ...ICON_PROPS, children: /* @__PURE__ */ jsx30(
     "path",
     {
       d: "M13.54 9.83A6.25 6.25 0 1 1 6.17 2.46a5 5 0 0 0 7.37 7.37Z",
@@ -1841,7 +1870,7 @@ function ThemeToggle({
   labels = { system: "system", light: "light", dark: "dark" }
 }) {
   const { mode: mode2, cycle } = useTheme();
-  return /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsx30(
     "button",
     {
       type: "button",
@@ -1855,7 +1884,7 @@ function ThemeToggle({
 }
 
 // src/primitives/AppHeader.tsx
-import { jsx as jsx30, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs17 } from "react/jsx-runtime";
 function AppHeader({
   title,
   user,
@@ -1867,7 +1896,7 @@ function AppHeader({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs17(
     "header",
     {
       className: cn(
@@ -1876,27 +1905,27 @@ function AppHeader({
       ),
       ...props,
       children: [
-        /* @__PURE__ */ jsxs16("div", { className: "flex items-baseline gap-3", children: [
-          /* @__PURE__ */ jsxs16(
+        /* @__PURE__ */ jsxs17("div", { className: "flex items-baseline gap-3", children: [
+          /* @__PURE__ */ jsxs17(
             "a",
             {
               href: homeHref,
               className: "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
               children: [
-                /* @__PURE__ */ jsx30(ArrowLeftIcon, { className: "h-3.5 w-3.5" }),
+                /* @__PURE__ */ jsx31(ArrowLeftIcon, { className: "h-3.5 w-3.5" }),
                 homeLabel
               ]
             }
           ),
-          /* @__PURE__ */ jsx30("span", { className: "text-sm font-semibold", children: title }),
-          version && /* @__PURE__ */ jsx30("span", { "data-testid": "appheader-version", className: "text-xs text-muted-foreground", children: version })
+          /* @__PURE__ */ jsx31("span", { className: "text-sm font-semibold", children: title }),
+          version && /* @__PURE__ */ jsx31("span", { "data-testid": "appheader-version", className: "text-xs text-muted-foreground", children: version })
         ] }),
         actions ? (
           // In the spacer's place, as in AppShell: leftover room only.
-          /* @__PURE__ */ jsx30("div", { className: "flex min-w-8 flex-1 items-center justify-end gap-2 sm:min-w-0", children: actions })
-        ) : /* @__PURE__ */ jsx30("span", { className: "flex-1" }),
-        user && /* @__PURE__ */ jsx30("span", { "data-testid": "appheader-user", className: "text-sm text-muted-foreground", children: user }),
-        /* @__PURE__ */ jsx30(ThemeToggle, { labels: themeLabels })
+          /* @__PURE__ */ jsx31("div", { className: "flex min-w-8 flex-1 items-center justify-end gap-2 sm:min-w-0", children: actions })
+        ) : /* @__PURE__ */ jsx31("span", { className: "flex-1" }),
+        user && /* @__PURE__ */ jsx31("span", { "data-testid": "appheader-user", className: "text-sm text-muted-foreground", children: user }),
+        /* @__PURE__ */ jsx31(ThemeToggle, { labels: themeLabels })
       ]
     }
   );
@@ -2113,18 +2142,18 @@ function subscribePurposeRequest(scope, watcher) {
 }
 
 // src/primitives/UserMenu.tsx
-import { jsx as jsx31, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs18 } from "react/jsx-runtime";
 function UserMenu({
   user,
   signOutHref = "/auth/logout",
   signOutLabel = "Sign out",
   menuLabel = "Account"
 }) {
-  return /* @__PURE__ */ jsx31(
+  return /* @__PURE__ */ jsx32(
     Menu,
     {
       align: "end",
-      trigger: (props) => /* @__PURE__ */ jsxs17(
+      trigger: (props) => /* @__PURE__ */ jsxs18(
         "button",
         {
           type: "button",
@@ -2137,18 +2166,18 @@ function UserMenu({
           ),
           children: [
             user,
-            /* @__PURE__ */ jsx31(ChevronDownIcon, { className: "h-3.5 w-3.5" })
+            /* @__PURE__ */ jsx32(ChevronDownIcon, { className: "h-3.5 w-3.5" })
           ]
         }
       ),
-      children: /* @__PURE__ */ jsx31(MenuItem, { href: signOutHref, onSelect: clearAllPurposes, children: signOutLabel })
+      children: /* @__PURE__ */ jsx32(MenuItem, { href: signOutHref, onSelect: clearAllPurposes, children: signOutLabel })
     }
   );
 }
 
 // src/layout/AppShell.tsx
 import { useState as useState5 } from "react";
-import { jsx as jsx32, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs19 } from "react/jsx-runtime";
 var SIDEBAR_STORAGE_KEY = "infra-ui-sidebar";
 function readCollapsed() {
   try {
@@ -2183,9 +2212,9 @@ function AppShell({
       return next;
     });
   };
-  return /* @__PURE__ */ jsxs18("div", { className: "relative flex h-screen flex-col overflow-clip bg-chrome text-foreground", children: [
-    /* @__PURE__ */ jsxs18("header", { className: "flex h-12 items-center gap-3 px-4", children: [
-      sidebar && /* @__PURE__ */ jsx32(
+  return /* @__PURE__ */ jsxs19("div", { className: "relative flex h-screen flex-col overflow-clip bg-chrome text-foreground", children: [
+    /* @__PURE__ */ jsxs19("header", { className: "flex h-12 items-center gap-3 px-4", children: [
+      sidebar && /* @__PURE__ */ jsx33(
         "button",
         {
           type: "button",
@@ -2193,34 +2222,34 @@ function AppShell({
           "aria-expanded": !collapsed,
           onClick: toggleSidebar,
           className: "inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
-          children: /* @__PURE__ */ jsx32("span", { "aria-hidden": true, children: "\u2630" })
+          children: /* @__PURE__ */ jsx33("span", { "aria-hidden": true, children: "\u2630" })
         }
       ),
-      /* @__PURE__ */ jsxs18(
+      /* @__PURE__ */ jsxs19(
         "a",
         {
           href: homeHref,
           className: "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
           children: [
-            /* @__PURE__ */ jsx32(ArrowLeftIcon, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsx33(ArrowLeftIcon, { className: "h-3.5 w-3.5" }),
             homeLabel
           ]
         }
       ),
-      /* @__PURE__ */ jsx32("span", { className: "text-sm font-semibold", children: title }),
-      version && /* @__PURE__ */ jsx32("span", { className: "text-xs text-muted-foreground", children: version }),
+      /* @__PURE__ */ jsx33("span", { className: "text-sm font-semibold", children: title }),
+      version && /* @__PURE__ */ jsx33("span", { className: "text-xs text-muted-foreground", children: version }),
       headerActions ? (
         // In the spacer's place, with no width of its own: the actions get
         // only the room left over, and truncate into it rather than squeeze
         // the chrome beside them.
-        /* @__PURE__ */ jsx32("div", { className: "flex min-w-8 flex-1 items-center justify-end gap-2 sm:min-w-0", children: headerActions })
-      ) : /* @__PURE__ */ jsx32("span", { className: "flex-1" }),
-      /* @__PURE__ */ jsx32(ThemeToggle, { labels: themeLabels }),
-      user && /* @__PURE__ */ jsx32(UserMenu, { user, signOutHref, signOutLabel })
+        /* @__PURE__ */ jsx33("div", { className: "flex min-w-8 flex-1 items-center justify-end gap-2 sm:min-w-0", children: headerActions })
+      ) : /* @__PURE__ */ jsx33("span", { className: "flex-1" }),
+      /* @__PURE__ */ jsx33(ThemeToggle, { labels: themeLabels }),
+      user && /* @__PURE__ */ jsx33(UserMenu, { user, signOutHref, signOutLabel })
     ] }),
-    /* @__PURE__ */ jsxs18("div", { className: "flex min-h-0 flex-1", children: [
-      sidebar && !collapsed && /* @__PURE__ */ jsx32("aside", { className: "flex w-72 shrink-0 flex-col gap-4 overflow-y-auto p-4", children: sidebar }),
-      /* @__PURE__ */ jsx32(
+    /* @__PURE__ */ jsxs19("div", { className: "flex min-h-0 flex-1", children: [
+      sidebar && !collapsed && /* @__PURE__ */ jsx33("aside", { className: "flex w-72 shrink-0 flex-col gap-4 overflow-y-auto p-4", children: sidebar }),
+      /* @__PURE__ */ jsx33(
         "main",
         {
           className: cn(
@@ -2234,8 +2263,8 @@ function AppShell({
   ] });
 }
 function SidebarGroup({ label, children }) {
-  return /* @__PURE__ */ jsxs18("div", { className: "flex flex-col gap-1", children: [
-    label && /* @__PURE__ */ jsx32("div", { className: "px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground", children: label }),
+  return /* @__PURE__ */ jsxs19("div", { className: "flex flex-col gap-1", children: [
+    label && /* @__PURE__ */ jsx33("div", { className: "px-3 text-xs font-medium uppercase tracking-wider text-muted-foreground", children: label }),
     children
   ] });
 }
@@ -2439,7 +2468,7 @@ function seedPositions(nodes, edges, previous, centerX, centerY) {
 }
 
 // src/graph/ForceGraph.tsx
-import { jsx as jsx33, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs20 } from "react/jsx-runtime";
 var WIDTH = 960;
 var HEIGHT = 620;
 var CENTER_X = WIDTH / 2;
@@ -2467,7 +2496,7 @@ function radiusForSize(size) {
   return Math.min(34, 7 + Math.sqrt(Math.max(1, size ?? 1)) * 2.4);
 }
 function ExpandIcon() {
-  return /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs20(
     "svg",
     {
       width: "16",
@@ -2480,16 +2509,16 @@ function ExpandIcon() {
       strokeLinejoin: "round",
       "aria-hidden": "true",
       children: [
-        /* @__PURE__ */ jsx33("polyline", { points: "15 3 21 3 21 9" }),
-        /* @__PURE__ */ jsx33("polyline", { points: "9 21 3 21 3 15" }),
-        /* @__PURE__ */ jsx33("path", { d: "M 21 3 L 14 10" }),
-        /* @__PURE__ */ jsx33("path", { d: "M 3 21 L 10 14" })
+        /* @__PURE__ */ jsx34("polyline", { points: "15 3 21 3 21 9" }),
+        /* @__PURE__ */ jsx34("polyline", { points: "9 21 3 21 3 15" }),
+        /* @__PURE__ */ jsx34("path", { d: "M 21 3 L 14 10" }),
+        /* @__PURE__ */ jsx34("path", { d: "M 3 21 L 10 14" })
       ]
     }
   );
 }
 function CollapseIcon() {
-  return /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs20(
     "svg",
     {
       width: "16",
@@ -2502,10 +2531,10 @@ function CollapseIcon() {
       strokeLinejoin: "round",
       "aria-hidden": "true",
       children: [
-        /* @__PURE__ */ jsx33("polyline", { points: "4 14 10 14 10 20" }),
-        /* @__PURE__ */ jsx33("polyline", { points: "20 10 14 10 14 4" }),
-        /* @__PURE__ */ jsx33("path", { d: "M 14 10 L 21 3" }),
-        /* @__PURE__ */ jsx33("path", { d: "M 3 21 L 10 14" })
+        /* @__PURE__ */ jsx34("polyline", { points: "4 14 10 14 10 20" }),
+        /* @__PURE__ */ jsx34("polyline", { points: "20 10 14 10 14 4" }),
+        /* @__PURE__ */ jsx34("path", { d: "M 14 10 L 21 3" }),
+        /* @__PURE__ */ jsx34("path", { d: "M 3 21 L 10 14" })
       ]
     }
   );
@@ -2892,7 +2921,7 @@ function ForceGraph({
     return set;
   }, [visibleEdges, selectedSet]);
   const transform = `translate(${view.x} ${view.y}) scale(${view.k})`;
-  return /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs20(
     "div",
     {
       "data-maximized": isMaximized,
@@ -2902,12 +2931,12 @@ function ForceGraph({
         className
       ),
       children: [
-        /* @__PURE__ */ jsxs19("div", { className: "space-y-2", children: [
-          statusText && /* @__PURE__ */ jsx33("p", { className: "text-sm text-muted-foreground", children: statusText }),
-          /* @__PURE__ */ jsxs19("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-2", children: [
-            /* @__PURE__ */ jsxs19("div", { className: "flex items-center gap-1", role: "group", "aria-label": "Minimum edges per node", children: [
-              /* @__PURE__ */ jsx33("span", { className: "text-xs text-muted-foreground", children: L.minEdges }),
-              /* @__PURE__ */ jsx33(
+        /* @__PURE__ */ jsxs20("div", { className: "space-y-2", children: [
+          statusText && /* @__PURE__ */ jsx34("p", { className: "text-sm text-muted-foreground", children: statusText }),
+          /* @__PURE__ */ jsxs20("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-2", children: [
+            /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-1", role: "group", "aria-label": "Minimum edges per node", children: [
+              /* @__PURE__ */ jsx34("span", { className: "text-xs text-muted-foreground", children: L.minEdges }),
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -2918,8 +2947,8 @@ function ForceGraph({
                   children: "\u2212"
                 }
               ),
-              /* @__PURE__ */ jsx33("span", { "aria-live": "polite", className: "w-5 text-center text-xs tabular-nums", children: minDegree }),
-              /* @__PURE__ */ jsx33(
+              /* @__PURE__ */ jsx34("span", { "aria-live": "polite", className: "w-5 text-center text-xs tabular-nums", children: minDegree }),
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -2931,10 +2960,10 @@ function ForceGraph({
                 }
               )
             ] }),
-            /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
-            /* @__PURE__ */ jsxs19("div", { className: "flex items-center gap-2", children: [
-              /* @__PURE__ */ jsx33("span", { className: "text-xs text-muted-foreground", children: L.edgeLength }),
-              /* @__PURE__ */ jsx33(
+            /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
+            /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsx34("span", { className: "text-xs text-muted-foreground", children: L.edgeLength }),
+              /* @__PURE__ */ jsx34(
                 "input",
                 {
                   type: "range",
@@ -2949,10 +2978,10 @@ function ForceGraph({
                 }
               )
             ] }),
-            /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
-            /* @__PURE__ */ jsxs19("div", { className: "flex items-center gap-1", role: "group", "aria-label": "Zoom", children: [
-              /* @__PURE__ */ jsx33("span", { className: "text-xs text-muted-foreground", children: L.zoom }),
-              /* @__PURE__ */ jsx33(
+            /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
+            /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-1", role: "group", "aria-label": "Zoom", children: [
+              /* @__PURE__ */ jsx34("span", { className: "text-xs text-muted-foreground", children: L.zoom }),
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -2962,7 +2991,7 @@ function ForceGraph({
                   children: "+"
                 }
               ),
-              /* @__PURE__ */ jsx33(
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -2972,7 +3001,7 @@ function ForceGraph({
                   children: "\u2212"
                 }
               ),
-              /* @__PURE__ */ jsx33(
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -2984,8 +3013,8 @@ function ForceGraph({
                 }
               )
             ] }),
-            /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
-            /* @__PURE__ */ jsx33(
+            /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "h-5 border-l border-border" }),
+            /* @__PURE__ */ jsx34(
               "button",
               {
                 type: "button",
@@ -2997,7 +3026,7 @@ function ForceGraph({
             )
           ] })
         ] }),
-        /* @__PURE__ */ jsxs19(
+        /* @__PURE__ */ jsxs20(
           "div",
           {
             className: cn(
@@ -3005,7 +3034,7 @@ function ForceGraph({
               isMaximized && "flex-1 min-h-0"
             ),
             children: [
-              /* @__PURE__ */ jsxs19(
+              /* @__PURE__ */ jsxs20(
                 "svg",
                 {
                   ref: setSvgRef,
@@ -3017,7 +3046,7 @@ function ForceGraph({
                   role: "application",
                   "aria-label": "Force-directed graph",
                   children: [
-                    /* @__PURE__ */ jsx33(
+                    /* @__PURE__ */ jsx34(
                       "rect",
                       {
                         x: 0,
@@ -3031,8 +3060,8 @@ function ForceGraph({
                         onPointerCancel: onBackgroundPointerCancel
                       }
                     ),
-                    /* @__PURE__ */ jsxs19("g", { transform, children: [
-                      /* @__PURE__ */ jsx33("defs", { children: /* @__PURE__ */ jsx33(
+                    /* @__PURE__ */ jsxs20("g", { transform, children: [
+                      /* @__PURE__ */ jsx34("defs", { children: /* @__PURE__ */ jsx34(
                         "marker",
                         {
                           id: "fg-arrow",
@@ -3043,7 +3072,7 @@ function ForceGraph({
                           markerHeight: "7",
                           orient: "auto-start-reverse",
                           className: "fill-muted-foreground",
-                          children: /* @__PURE__ */ jsx33("path", { d: "M 0 0 L 10 5 L 0 10 z" })
+                          children: /* @__PURE__ */ jsx34("path", { d: "M 0 0 L 10 5 L 0 10 z" })
                         }
                       ) }),
                       visibleEdges.map((e, i) => {
@@ -3058,7 +3087,7 @@ function ForceGraph({
                         const dist = Math.hypot(dx, dy) || 1;
                         const tx = e.directed ? b.x - dx / dist * (b.r + 2) : b.x;
                         const ty = e.directed ? b.y - dy / dist * (b.r + 2) : b.y;
-                        return /* @__PURE__ */ jsx33(
+                        return /* @__PURE__ */ jsx34(
                           "line",
                           {
                             x1: a.x,
@@ -3081,7 +3110,7 @@ function ForceGraph({
                         const isNeighbor = neighborIds?.has(n.id) ?? false;
                         const dimmed = selectedSet.size > 0 && !isSelected && !isNeighbor;
                         const r = sn.r;
-                        return /* @__PURE__ */ jsxs19(
+                        return /* @__PURE__ */ jsxs20(
                           "g",
                           {
                             transform: `translate(${sn.x} ${sn.y})`,
@@ -3107,8 +3136,8 @@ function ForceGraph({
                               }
                             },
                             children: [
-                              /* @__PURE__ */ jsx33("title", { children: `${n.label} (${n.kind})` }),
-                              /* @__PURE__ */ jsx33(
+                              /* @__PURE__ */ jsx34("title", { children: `${n.label} (${n.kind})` }),
+                              /* @__PURE__ */ jsx34(
                                 "circle",
                                 {
                                   r,
@@ -3118,7 +3147,7 @@ function ForceGraph({
                                   strokeWidth: (isSelected ? 3 : 1.5) / view.k
                                 }
                               ),
-                              /* @__PURE__ */ jsx33(
+                              /* @__PURE__ */ jsx34(
                                 "text",
                                 {
                                   y: r + 11 / view.k,
@@ -3137,7 +3166,7 @@ function ForceGraph({
                           n.id
                         );
                       }),
-                      marqueeRect && /* @__PURE__ */ jsx33(
+                      marqueeRect && /* @__PURE__ */ jsx34(
                         "rect",
                         {
                           x: marqueeRect.x,
@@ -3154,7 +3183,7 @@ function ForceGraph({
                   ]
                 }
               ),
-              /* @__PURE__ */ jsx33(
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -3163,11 +3192,11 @@ function ForceGraph({
                   title: isMaximized ? L.minimize : L.maximize,
                   onClick: () => setIsMaximized((m) => !m),
                   className: "absolute left-2 top-2 z-10 rounded-md border border-border bg-background/90 p-1.5 text-muted-foreground hover:text-foreground",
-                  children: isMaximized ? /* @__PURE__ */ jsx33(CollapseIcon, {}) : /* @__PURE__ */ jsx33(ExpandIcon, {})
+                  children: isMaximized ? /* @__PURE__ */ jsx34(CollapseIcon, {}) : /* @__PURE__ */ jsx34(ExpandIcon, {})
                 }
               ),
-              selectedIdsArr.length > 0 && (onExpandNode || onExpandAction || onDeleteNodes) && /* @__PURE__ */ jsxs19("div", { className: "absolute bottom-2 left-2 z-10 flex items-center gap-1.5", children: [
-                actionsActive && selectedIdsArr.length === 1 ? expandActions.map((action) => /* @__PURE__ */ jsx33(
+              selectedIdsArr.length > 0 && (onExpandNode || onExpandAction || onDeleteNodes) && /* @__PURE__ */ jsxs20("div", { className: "absolute bottom-2 left-2 z-10 flex items-center gap-1.5", children: [
+                actionsActive && selectedIdsArr.length === 1 ? expandActions.map((action) => /* @__PURE__ */ jsx34(
                   "button",
                   {
                     type: "button",
@@ -3177,7 +3206,7 @@ function ForceGraph({
                     children: action.label
                   },
                   action.id
-                )) : onExpandNode && selectedIdsArr.length === 1 && /* @__PURE__ */ jsx33(
+                )) : onExpandNode && selectedIdsArr.length === 1 && /* @__PURE__ */ jsx34(
                   "button",
                   {
                     type: "button",
@@ -3187,7 +3216,7 @@ function ForceGraph({
                     children: L.expandSelected
                   }
                 ),
-                onDeleteNodes && /* @__PURE__ */ jsx33(
+                onDeleteNodes && /* @__PURE__ */ jsx34(
                   "button",
                   {
                     type: "button",
@@ -3198,8 +3227,8 @@ function ForceGraph({
                   }
                 )
               ] }),
-              legend && legend.length > 0 && /* @__PURE__ */ jsx33("div", { className: "absolute right-2 top-2 max-w-[12rem] rounded-md border border-border bg-background/90 p-2 text-xs space-y-1", children: /* @__PURE__ */ jsx33("ul", { className: "space-y-0.5", children: legend.map(({ kind, label }) => /* @__PURE__ */ jsxs19("li", { className: "flex items-center gap-1.5", children: [
-                /* @__PURE__ */ jsx33(
+              legend && legend.length > 0 && /* @__PURE__ */ jsx34("div", { className: "absolute right-2 top-2 max-w-[12rem] rounded-md border border-border bg-background/90 p-2 text-xs space-y-1", children: /* @__PURE__ */ jsx34("ul", { className: "space-y-0.5", children: legend.map(({ kind, label }) => /* @__PURE__ */ jsxs20("li", { className: "flex items-center gap-1.5", children: [
+                /* @__PURE__ */ jsx34(
                   "span",
                   {
                     "aria-hidden": "true",
@@ -3207,7 +3236,7 @@ function ForceGraph({
                     style: { backgroundColor: nodeStyles[kind]?.color ?? "currentColor" }
                   }
                 ),
-                /* @__PURE__ */ jsx33("span", { className: "truncate", children: label })
+                /* @__PURE__ */ jsx34("span", { className: "truncate", children: label })
               ] }, kind)) }) })
             ]
           }
@@ -3523,7 +3552,7 @@ import {
 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { cva as cva5 } from "class-variance-authority";
-import { Fragment as Fragment5, jsx as jsx34, jsxs as jsxs20 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx35, jsxs as jsxs21 } from "react/jsx-runtime";
 var DEFAULT_LABELS2 = {
   purpose: "Purpose",
   empty: "No purpose stated",
@@ -3574,9 +3603,9 @@ function PurposeField({
 }) {
   const errorId = `${id}-error`;
   const describedBy = [error && errorId, formErrorId].filter(Boolean).join(" ");
-  return /* @__PURE__ */ jsxs20("div", { className: "flex flex-col gap-1.5", children: [
-    /* @__PURE__ */ jsx34("label", { htmlFor: id, className: "text-sm font-medium text-foreground", children: label }),
-    /* @__PURE__ */ jsx34(
+  return /* @__PURE__ */ jsxs21("div", { className: "flex flex-col gap-1.5", children: [
+    /* @__PURE__ */ jsx35("label", { htmlFor: id, className: "text-sm font-medium text-foreground", children: label }),
+    /* @__PURE__ */ jsx35(
       Input,
       {
         ref: inputRef,
@@ -3590,7 +3619,7 @@ function PurposeField({
         className: "aria-invalid:border-danger aria-invalid:focus-visible:ring-danger"
       }
     ),
-    error && /* @__PURE__ */ jsx34("p", { id: errorId, className: "text-sm text-danger", children: error })
+    error && /* @__PURE__ */ jsx35("p", { id: errorId, className: "text-sm text-danger", children: error })
   ] });
 }
 function PurposeBar({ scope, required = false, labels, className }) {
@@ -3694,8 +3723,8 @@ function PurposeBar({ scope, required = false, labels, className }) {
     purpose.caseRef && `${L.caseRef}: ${purpose.caseRef}`,
     purpose.reason && `${L.reason}: ${purpose.reason}`
   ].filter(Boolean).join("\n") : void 0;
-  return /* @__PURE__ */ jsxs20(Fragment5, { children: [
-    /* @__PURE__ */ jsxs20(
+  return /* @__PURE__ */ jsxs21(Fragment5, { children: [
+    /* @__PURE__ */ jsxs21(
       "button",
       {
         ref: triggerRef,
@@ -3707,25 +3736,25 @@ function PurposeBar({ scope, required = false, labels, className }) {
         onClick: show,
         className: cn(trigger({ state }), className),
         children: [
-          state === "required" ? /* @__PURE__ */ jsx34(WarningIcon, { className: "h-4 w-4 shrink-0 text-danger" }) : (
+          state === "required" ? /* @__PURE__ */ jsx35(WarningIcon, { className: "h-4 w-4 shrink-0 text-danger" }) : (
             // Lit with the accent once stated, so the icon alone still tells
             // the two quiet states apart where the words are hidden.
-            /* @__PURE__ */ jsx34(
+            /* @__PURE__ */ jsx35(
               TagIcon,
               {
                 className: cn("h-4 w-4 shrink-0", purpose ? "text-primary" : "text-muted-foreground")
               }
             )
           ),
-          purpose ? /* @__PURE__ */ jsxs20(Fragment5, { children: [
-            /* @__PURE__ */ jsx34("span", { className: "hidden shrink-0 text-muted-foreground sm:inline", children: L.purpose }),
-            /* @__PURE__ */ jsx34("span", { className: "hidden min-w-0 max-w-xs truncate sm:block", children: summary })
-          ] }) : /* @__PURE__ */ jsx34("span", { className: "hidden min-w-0 truncate sm:block", children: name })
+          purpose ? /* @__PURE__ */ jsxs21(Fragment5, { children: [
+            /* @__PURE__ */ jsx35("span", { className: "hidden shrink-0 text-muted-foreground sm:inline", children: L.purpose }),
+            /* @__PURE__ */ jsx35("span", { className: "hidden min-w-0 max-w-xs truncate sm:block", children: summary })
+          ] }) : /* @__PURE__ */ jsx35("span", { className: "hidden min-w-0 truncate sm:block", children: name })
         ]
       }
     ),
     open && createPortal2(
-      /* @__PURE__ */ jsx34(
+      /* @__PURE__ */ jsx35(
         "dialog",
         {
           ref: dialogRef,
@@ -3737,16 +3766,16 @@ function PurposeBar({ scope, required = false, labels, className }) {
             if (openRef.current) cancel();
           },
           className: "m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-border bg-background p-0 text-foreground shadow-lg backdrop:bg-background/80",
-          children: /* @__PURE__ */ jsxs20("form", { noValidate: true, onSubmit: save, className: "flex flex-col gap-4 p-5", children: [
-            /* @__PURE__ */ jsxs20("div", { className: "flex flex-col gap-1.5", children: [
-              /* @__PURE__ */ jsx34("h2", { id: titleId, className: "text-base font-semibold", children: L.title }),
-              requested && /* @__PURE__ */ jsxs20("p", { id: requestedId, className: "flex items-start gap-1.5 text-sm text-foreground", children: [
-                /* @__PURE__ */ jsx34(InfoIcon, { className: "mt-0.5 h-4 w-4 shrink-0 text-primary" }),
+          children: /* @__PURE__ */ jsxs21("form", { noValidate: true, onSubmit: save, className: "flex flex-col gap-4 p-5", children: [
+            /* @__PURE__ */ jsxs21("div", { className: "flex flex-col gap-1.5", children: [
+              /* @__PURE__ */ jsx35("h2", { id: titleId, className: "text-base font-semibold", children: L.title }),
+              requested && /* @__PURE__ */ jsxs21("p", { id: requestedId, className: "flex items-start gap-1.5 text-sm text-foreground", children: [
+                /* @__PURE__ */ jsx35(InfoIcon, { className: "mt-0.5 h-4 w-4 shrink-0 text-primary" }),
                 L.requested
               ] }),
-              /* @__PURE__ */ jsx34("p", { id: descriptionId, className: "text-sm text-muted-foreground", children: L.description })
+              /* @__PURE__ */ jsx35("p", { id: descriptionId, className: "text-sm text-muted-foreground", children: L.description })
             ] }),
-            /* @__PURE__ */ jsx34(
+            /* @__PURE__ */ jsx35(
               PurposeField,
               {
                 id: `${id}-case-ref`,
@@ -3759,7 +3788,7 @@ function PurposeBar({ scope, required = false, labels, className }) {
                 spellCheck: false
               }
             ),
-            /* @__PURE__ */ jsx34(
+            /* @__PURE__ */ jsx35(
               PurposeField,
               {
                 id: `${id}-reason`,
@@ -3771,11 +3800,11 @@ function PurposeBar({ scope, required = false, labels, className }) {
                 inputRef: reasonInput
               }
             ),
-            formError && /* @__PURE__ */ jsx34("p", { id: formErrorId, className: "text-sm text-danger", children: formError }),
-            /* @__PURE__ */ jsxs20(ActionBar, { className: "pt-1", children: [
-              purpose && /* @__PURE__ */ jsx34(Button, { type: "button", variant: "secondary", size: "sm", onClick: clear, children: L.clear }),
-              /* @__PURE__ */ jsx34(Button, { type: "button", variant: "secondary", size: "sm", onClick: cancel, children: L.cancel }),
-              /* @__PURE__ */ jsx34(Button, { type: "submit", size: "sm", children: L.save })
+            formError && /* @__PURE__ */ jsx35("p", { id: formErrorId, className: "text-sm text-danger", children: formError }),
+            /* @__PURE__ */ jsxs21(ActionBar, { className: "pt-1", children: [
+              purpose && /* @__PURE__ */ jsx35(Button, { type: "button", variant: "secondary", size: "sm", onClick: clear, children: L.clear }),
+              /* @__PURE__ */ jsx35(Button, { type: "button", variant: "secondary", size: "sm", onClick: cancel, children: L.cancel }),
+              /* @__PURE__ */ jsx35(Button, { type: "submit", size: "sm", children: L.save })
             ] })
           ] })
         }
@@ -3810,6 +3839,7 @@ export {
   DeleteButton,
   DisclosureButton,
   DisclosureText,
+  Divider,
   DocumentsIcon,
   DownloadButton,
   DownloadIcon,

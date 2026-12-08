@@ -3,7 +3,7 @@
 Props, keyboard maps and worked examples for the things that need more than a
 one-line description: `AppShell`, `SelectMenu`, `Menu`, where actions go
 (`SectionHeader`, `ActionBar`, `EmptyState`), the icon actions, the chat
-composer and user bubble, the context meter, the attachment tiles and the image
+composer and user bubble, the divider, the context meter, the attachment tiles and the image
 lightbox, `ForceGraph` and `PurposeBar`. The other primitives take a prop or two and are listed, with what
 each is for, in the top-level [README](../README.md#primitives), which also
 carries the install and the Tailwind wiring; this file is the detail behind it.
@@ -607,6 +607,53 @@ Three rules:
   and stays `normal`.
 - **No number, no meter.** An app that has no figure renders no meter at all,
   rather than a ring that says 0.
+
+## Divider
+
+`Divider` marks a boundary in a thread or a list that the user should notice:
+where a summary of earlier messages ends and the live messages begin, or where
+new entries start. It is one thin rule, or the words you give it set between two
+rules. For a section of a page, use a `Card` or a heading instead.
+
+```tsx
+<Divider>
+  <DisclosureText expanded={open} controls="summary-text" onClick={() => setOpen(!open)}>
+    Earlier messages summarised · 8 Dec 2026
+  </DisclosureText>
+</Divider>
+{open && <div id="summary-text">The summary of the earlier messages.</div>}
+
+<Divider />
+```
+
+| Prop                | Type        | Default | What it does                                                    |
+| ------------------- | ----------- | ------- | --------------------------------------------------------------- |
+| `children`          | `ReactNode` | none    | The words set between the two rules; omit them for a plain rule |
+| `className`         | `string`    | none    | Merged onto the root, last                                      |
+| any `div` attribute |             |         | Passed to the root                                              |
+
+What it draws:
+
+- Without `children`, one 1px rule in the `border` colour, full width.
+- With them, the words centred in `text-xs text-muted-foreground` between two
+  rules. Each rule keeps at least 24px, so a long label wraps and never pushes
+  the rules out.
+
+Accessibility: the two forms differ on purpose.
+
+- **No label:** the root is `role="separator"` with `aria-orientation="horizontal"`.
+- **A label:** the root has no role. A separator may hold no control, and the
+  label may be one (a `DisclosureText` is a button), so the label's own words
+  carry the meaning. The rules are `aria-hidden`.
+
+Two rules:
+
+- **The label carries real words.** For a plain rule, pass no `children`. A
+  label that is empty still renders the labelled form: `''` and an empty
+  fragment (`<></>`) give two rules around nothing and no role.
+- **`null`, `undefined` and booleans count as no label**, also inside an array
+  (React's `Children.toArray` drops them), so `<Divider>{cond && words}</Divider>`
+  and `{a && x}{b && y}` with both false fall back to the plain separator.
 
 ## Attachment tiles and the image lightbox
 
