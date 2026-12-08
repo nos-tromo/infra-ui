@@ -608,6 +608,51 @@ Three rules:
 - **No number, no meter.** An app that has no figure renders no meter at all,
   rather than a ring that says 0.
 
+## Divider
+
+`Divider` marks a boundary in a thread or a list that the user should notice:
+where a summary of earlier messages ends and the live messages begin, or where
+new entries start. It is one thin rule, or the words you give it set between two
+rules. For a section of a page, use a `Card` or a heading instead.
+
+```tsx
+<Divider>
+  <DisclosureText expanded={open} controls="summary-text" onClick={() => setOpen(!open)}>
+    Earlier messages summarised · 8 Dec 2026
+  </DisclosureText>
+</Divider>
+
+<Divider />
+```
+
+| Prop                | Type        | Default | What it does                                                    |
+| ------------------- | ----------- | ------- | --------------------------------------------------------------- |
+| `children`          | `ReactNode` | none    | The words set between the two rules; omit them for a plain rule |
+| `className`         | `string`    | none    | Merged onto the root, last                                      |
+| any `div` attribute |             |         | Passed to the root                                              |
+
+What it draws:
+
+- Without `children`, one 1px rule in the `border` colour, full width.
+- With them, the words centred in `text-xs text-muted-foreground` between two
+  rules. Each rule keeps at least 24px, so a long label wraps and never pushes
+  the rules out.
+
+Accessibility: the two forms differ on purpose.
+
+- **No label:** the root is `role="separator"` with `aria-orientation="horizontal"`.
+- **A label:** the root has no role. A separator may hold no control, and the
+  label may be one (a `DisclosureText` is a button), so the label's own words
+  carry the meaning. The rules are `aria-hidden`.
+
+Two rules:
+
+- **The label carries real words.** An empty label is not a use: pass no
+  `children` for a plain rule. An empty string still renders the labelled form,
+  with two rules around nothing and no role.
+- **`null`, `undefined` and `false` count as no label**, so
+  `<Divider>{cond && words}</Divider>` falls back to the plain separator.
+
 ## Attachment tiles and the image lightbox
 
 A file attached to a chat is shown as itself: its picture when it is an image,
