@@ -94,6 +94,7 @@ export { Badge, type BadgeProps } from './primitives/Badge'
 export { Spinner, type SpinnerProps } from './primitives/Spinner'
 export { StatusIcon, type StatusIconProps, type StatusIconStatus } from './primitives/StatusIcon'
 export { Banner, type BannerProps } from './primitives/Banner'
+export { Divider, type DividerProps } from './primitives/Divider'
 export { ChatComposer, type ChatComposerProps } from './primitives/ChatComposer'
 export { UserBubble, type UserBubbleProps } from './primitives/UserBubble'
 export {
