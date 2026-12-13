@@ -93,6 +93,9 @@ test('an instant scroll jumps to the bottom and follows again', () => {
   act(() => result.current.scrollToBottom('instant'))
   expect(el.scrollTop).toBe(1000)
   expect(scrollTo).not.toHaveBeenCalled()
+  // Without waiting for a scroll event: an emptied transcript read at its very
+  // top has nowhere to move, so none would come.
+  expect(result.current.atBottom).toBe(true)
 
   el.scrollTop = 0
   rerender({ dep: 1 })

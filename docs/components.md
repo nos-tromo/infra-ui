@@ -590,8 +590,10 @@ appended, and returns:
   leaves the view where it is, and the button returns. It jumps under
   `prefers-reduced-motion: reduce`.
 - **Sending jumps.** A message sent while scrolled up should be seen: call
-  `scrollToBottom('instant')` when a turn starts. It sets no state, so a layout
-  effect may call it.
+  `scrollToBottom('instant')` when a turn starts.
+- **So does another chat.** Where one mounted transcript shows chat after chat,
+  call `scrollToBottom('instant')` on the switch too; a transcript keyed by its
+  chat starts at the bottom by itself.
 - Content that grows without a new `dep`, such as an opened disclosure, is
   noticed at the next scroll.
 

@@ -29,9 +29,8 @@ function canGlide(el: HTMLElement): boolean {
  * detach. A glide that ends short of the bottom, stopped or turned back by the
  * user, leaves the view detached. (Chrome finishes a glide over a mouse wheel.)
  * It jumps where the user asked for reduced motion.
- * `scrollToBottom('instant')` jumps, for what the app does itself, such as a
- * message sent while scrolled up. It sets no state, so an effect may call it;
- * the scroll event it causes updates `atBottom`.
+ * `scrollToBottom('instant')` jumps, for what the app does itself: a message
+ * sent while scrolled up, or another chat shown in the same element.
  *
  * @param dep - Changes whenever content is appended (the turns array, say).
  * @returns `ref` and `onScroll` for the scrollable element, `atBottom`, and
@@ -65,7 +64,7 @@ export function useStickToBottom<T extends HTMLElement>(dep: unknown) {
       const el = ref.current
       if (!el) return
       pinnedRef.current = true
-      if (behavior === 'smooth') setAtBottom(true)
+      setAtBottom(true)
       if (behavior === 'instant' || !canGlide(el)) {
         glidingRef.current = false
         el.scrollTop = el.scrollHeight

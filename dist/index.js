@@ -1374,7 +1374,7 @@ function useStickToBottom(dep) {
       const el = ref.current;
       if (!el) return;
       pinnedRef.current = true;
-      if (behavior === "smooth") setAtBottom(true);
+      setAtBottom(true);
       if (behavior === "instant" || !canGlide(el)) {
         glidingRef.current = false;
         el.scrollTop = el.scrollHeight;
