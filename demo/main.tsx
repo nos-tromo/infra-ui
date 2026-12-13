@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react'
+import { Fragment, StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ActionBar,
@@ -35,6 +35,7 @@ import {
   PageHeader,
   PURPOSE_HEADER,
   PURPOSE_REQUIRED_STATUS,
+  HelpDialog,
   PurposeBar,
   SectionHeader,
   Select,
@@ -292,6 +293,55 @@ function Sink() {
       version="v0.9.0"
       user="jane.doe"
       headerActions={<PurposeBar scope="kitchen-sink" required={purposeRequired} />}
+      help={
+        <HelpDialog>
+          <h2>What this app is for</h2>
+          <p>
+            Every primitive on one page, in <strong>both themes</strong>. Press <code>Esc</code> to
+            close this guide, or read more in the <a href="#primitives">first section</a>.
+          </p>
+          <h2>First steps</h2>
+          <ol>
+            <li>Pick a theme at the top right.</li>
+            <li>
+              Try a control:
+              <ul>
+                <li>with the mouse,</li>
+                <li>with the keyboard.</li>
+              </ul>
+            </li>
+            <li>State a purpose.</li>
+          </ol>
+          <h3>Keys</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tab</td>
+                <td>Goes to the next control</td>
+              </tr>
+              <tr>
+                <td>Enter</td>
+                <td>Runs the focused control</td>
+              </tr>
+            </tbody>
+          </table>
+          {['Buttons', 'Menus', 'Chat', 'Files', 'Graph'].map((section) => (
+            <Fragment key={section}>
+              <h2>{section}</h2>
+              <p>
+                A guide is longer than a screen, so this one is too: the text scrolls in the dialog,
+                the heading and Close stay where they are, and the page behind does not move.
+              </p>
+            </Fragment>
+          ))}
+        </HelpDialog>
+      }
       sidebar={
         <SidebarGroup label="Sections">
           <a

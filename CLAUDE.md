@@ -74,7 +74,7 @@ pnpm build        # tsup -> dist/, then scripts/build-tokens.mjs -> dist/tokens.
 - Primitive set: `AppShell`, `SidebarGroup`, `PageHeader`, `SectionHeader`, `UserMenu`, `AppHeader`,
   `Button`, `ToggleButton`, `CycleButton`, `CopyButton`, `Card`, `ActionBar`, `EmptyState`, `Input`, `Select`, `SelectMenu`,
   `Menu`/`MenuItem`,
-  `Badge`, `Spinner`, `Banner`, `Divider`, `ChatComposer`, `UserBubble`, `AttachmentTile`, `ImageLightbox`, `ContextMeter`, `StatusIcon`, `FileList`, `ForceGraph`,
+  `Badge`, `Spinner`, `Banner`, `Divider`, `ChatComposer`, `UserBubble`, `AttachmentTile`, `ImageLightbox`, `HelpDialog`, `ContextMeter`, `StatusIcon`, `FileList`, `ForceGraph`,
   `IconButton`/`IconLink`,
   `HoverIconAction` and the named icon actions, `DisclosureText`, `PurposeBar` (with its
   framework-agnostic store, `usePurpose` and `withPurpose`), `useStickToBottom` (a chat's
@@ -123,7 +123,9 @@ pnpm build        # tsup -> dist/, then scripts/build-tokens.mjs -> dist/tokens.
   `src/theme.css` alongside the other semantic tokens. Its `headerActions`
   slot (`actions` on `AppHeader`) takes the spacer's place with no width of its
   own, so what an app puts there truncates into the leftover room rather than
-  squeezing the chrome.
+  squeezing the chrome. Its `help` slot holds the app's `HelpDialog`, which is
+  open exactly while the location's hash is `#help`: the portal links to it, so
+  the hash is a contract with edge-plane and the four apps.
 - **`src/purpose/purpose.ts` is the client half of a backend contract.** The
   `X-Audit-Purpose` header it encodes is parsed by `parse_purpose_header` in
   the hub's `configs/audit/audit_runtime.py`, and the constants

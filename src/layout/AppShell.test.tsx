@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import { AppShell, SidebarGroup, SIDEBAR_STORAGE_KEY } from './AppShell'
 import { __resetStoreForTesting } from '../theme/useTheme'
 
@@ -104,4 +104,24 @@ test('the back link draws its arrow', () => {
   expect(svg).not.toBeNull()
   expect(svg).toHaveAttribute('aria-hidden', 'true')
   expect(link.textContent).toBe('Apps')
+})
+
+test('help sits between the header actions and the theme toggle, with or without actions', () => {
+  const help = <button type="button">guide</button>
+  const order = () =>
+    within(screen.getByRole('banner'))
+      .getAllByRole('button')
+      .map((b) => b.textContent || b.getAttribute('aria-label'))
+  const { rerender } = render(
+    <AppShell title="t" headerActions={<button type="button">purpose</button>} help={help}>
+      x
+    </AppShell>,
+  )
+  expect(order()).toEqual(['purpose', 'guide', 'Theme: system'])
+  rerender(
+    <AppShell title="t" help={help}>
+      x
+    </AppShell>,
+  )
+  expect(order()).toEqual(['guide', 'Theme: system'])
 })

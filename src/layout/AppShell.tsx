@@ -24,6 +24,11 @@ export interface AppShellProps {
    * toggle — where an app mounts its `PurposeBar`.
    */
   headerActions?: ReactNode
+  /**
+   * The app's user guide, a `HelpDialog`. A slot of its own, right before the
+   * theme toggle, so the question mark is in the same place in every app.
+   */
+  help?: ReactNode
   sidebarToggleLabel?: string
   children: ReactNode
 }
@@ -47,6 +52,7 @@ export function AppShell({
   signOutLabel,
   sidebar,
   headerActions,
+  help,
   sidebarToggleLabel = 'Toggle sidebar',
   children,
 }: AppShellProps) {
@@ -100,6 +106,7 @@ export function AppShell({
         ) : (
           <span className="flex-1" />
         )}
+        {help}
         <ThemeToggle labels={themeLabels} />
         {user && <UserMenu user={user} signOutHref={signOutHref} signOutLabel={signOutLabel} />}
       </header>

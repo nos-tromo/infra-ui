@@ -438,6 +438,13 @@ declare const WarningIcon: ({ className, ...props }: IconProps) => react.JSX.Ele
  */
 declare const InfoIcon: ({ className, ...props }: IconProps) => react.JSX.Element;
 /**
+ * How this app is used: opens its user guide.
+ *
+ * {@link InfoIcon}'s circle with a question in it. That one marks a note the
+ * page is already showing; this one is a control the user asks with.
+ */
+declare const HelpIcon: ({ className, ...props }: IconProps) => react.JSX.Element;
+/**
  * It worked, it passed, it is already in.
  *
  * The pass half of a pair whose fail half is {@link XIcon} — the two get read
@@ -1299,6 +1306,37 @@ declare namespace ImageLightbox {
     var displayName: string;
 }
 
+interface HelpDialogProps {
+    /** The guide's name: the button's label and tooltip, and the dialog's heading. */
+    title?: string;
+    /** The Close button's label. */
+    closeLabel?: string;
+    /** The location hash that stands for the open guide, `#` included. */
+    hash?: string;
+    /** The guide: plain headings (from `h2`), paragraphs, lists and tables. The dialog styles them. */
+    children: ReactNode;
+}
+/**
+ * An app's user guide: the question mark in the header and the dialog it opens.
+ *
+ * Sized for `AppShell`'s `help` slot. The guide lies over the app in a native
+ * modal `<dialog>`, so nothing behind it unmounts and a running job or a
+ * streaming answer goes on. Unlike `PurposeBar`'s dialog, a press on the
+ * backdrop closes it: there is nothing typed to lose.
+ *
+ * It is open exactly while the location's hash is `hash`, so `/<app>/#help` is
+ * a link to the guide. The button and Close set and remove the hash without a
+ * history entry.
+ *
+ * @param props - `children` is the guide; `title`, `closeLabel` and `hash`
+ *   default to English and `#help`.
+ * @returns The button, plus the dialog while it is open.
+ */
+declare function HelpDialog({ title, closeLabel, hash, children, }: HelpDialogProps): react.JSX.Element;
+declare namespace HelpDialog {
+    var displayName: string;
+}
+
 interface ContextMeterProps {
     /** How much is used, as a fraction from 0 to 1. Clamped to [0, 1]; NaN is 0. */
     value: number;
@@ -1480,10 +1518,15 @@ interface AppShellProps {
      * toggle — where an app mounts its `PurposeBar`.
      */
     headerActions?: ReactNode;
+    /**
+     * The app's user guide, a `HelpDialog`. A slot of its own, right before the
+     * theme toggle, so the question mark is in the same place in every app.
+     */
+    help?: ReactNode;
     sidebarToggleLabel?: string;
     children: ReactNode;
 }
-declare function AppShell({ title, version, user, homeHref, homeLabel, themeLabels, signOutHref, signOutLabel, sidebar, headerActions, sidebarToggleLabel, children, }: AppShellProps): react.JSX.Element;
+declare function AppShell({ title, version, user, homeHref, homeLabel, themeLabels, signOutHref, signOutLabel, sidebar, headerActions, help, sidebarToggleLabel, children, }: AppShellProps): react.JSX.Element;
 declare function SidebarGroup({ label, children }: {
     label?: string;
     children: ReactNode;
@@ -1949,4 +1992,4 @@ declare namespace PurposeBar {
     var displayName: string;
 }
 
-export { ActionBar, AppHeader, type AppHeaderProps, AppShell, type AppShellProps, ArrowDownIcon, ArrowLeftIcon, AttachButton, type AttachmentKind, AttachmentTile, type AttachmentTileProps, type AttachmentTileStatus, AudioIcon, Badge, type BadgeProps, Banner, type BannerProps, BrainActiveIcon, BrainIcon, Button, type ButtonProps, Card, type CardProps, ChatComposer, type ChatComposerProps, CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon, ContextMeter, type ContextMeterProps, CopyButton, type CopyButtonProps, CycleButton, type CycleButtonOption, type CycleButtonProps, DeleteButton, DisclosureButton, type DisclosureButtonProps, DisclosureText, type DisclosureTextProps, Divider, type DividerProps, DocumentsIcon, DownloadButton, DownloadIcon, DownloadLink, EmptyState, type EmptyStateProps, ExternalLinkIcon, FileIcon, type FileLike, FileList, type FileListLabels, type FileListProps, ForceGraph, type ForceGraphEdge, type ForceGraphEdgeStyle, type ForceGraphExpandAction, type ForceGraphHandle, type ForceGraphLabels, type ForceGraphNode, type ForceGraphNodeStyle, type ForceGraphProps, type GraphHtmlExportOptions, HoverIconAction, type HoverIconActionProps, IconButton, type IconButtonProps, IconLink, type IconLinkProps, type IconProps, ImageIcon, ImageLightbox, type ImageLightboxProps, InfoIcon, Input, LayersIcon, MAX_PURPOSE_FIELD, MAX_PURPOSE_HEADER, Menu, MenuItem, type MenuItemProps, type MenuProps, type MenuRenderContext, type MenuTriggerProps, MicButton, MicIcon, MoreIcon, MoveDownButton, MoveUpButton, NewButton, PURPOSE_HEADER, PURPOSE_REQUIRED_STATUS, PageHeader, type PageHeaderProps, PaperclipIcon, PencilIcon, PlayButton, PlayIcon, PlusIcon, type Purpose, PurposeBar, type PurposeBarLabels, type PurposeBarProps, PurposeError, type PurposeErrors, type PurposeFieldError, type PurposeInput, RefreshButton, RefreshIcon, RemoveButton, ReportCheckIcon, ReportIcon, SIDEBAR_STORAGE_KEY, ScrollToBottomButton, SearchButton, SearchIcon, SectionHeader, type SectionHeaderProps, Select, SelectMenu, type SelectMenuOption, type SelectMenuProps, SendButton, SendIcon, SidebarGroup, Spinner, type SpinnerProps, StatusIcon, type StatusIconProps, type StatusIconStatus, StopButton, StopIcon, StopwatchIcon, THEME_STORAGE_KEY, TagIcon, type ThemeMode, type ThemeToggleLabels, ToggleButton, type ToggleButtonProps, TrashIcon, UndoButton, UndoIcon, type UsePurposeResult, UserBubble, type UserBubbleProps, UserMenu, type UserMenuProps, VideoIcon, WarningIcon, XIcon, clearAllPurposes, clearPurpose, cn, downloadText, encodePurpose, getPurpose, isPurposeStated, mergeFiles, purposeHeaders, requestPurpose, setPurpose, subscribePurpose, toGraphHtml, toGraphJson, toGraphML, usePurpose, useStickToBottom, useTheme, validatePurpose, withPurpose };
+export { ActionBar, AppHeader, type AppHeaderProps, AppShell, type AppShellProps, ArrowDownIcon, ArrowLeftIcon, AttachButton, type AttachmentKind, AttachmentTile, type AttachmentTileProps, type AttachmentTileStatus, AudioIcon, Badge, type BadgeProps, Banner, type BannerProps, BrainActiveIcon, BrainIcon, Button, type ButtonProps, Card, type CardProps, ChatComposer, type ChatComposerProps, CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon, ContextMeter, type ContextMeterProps, CopyButton, type CopyButtonProps, CycleButton, type CycleButtonOption, type CycleButtonProps, DeleteButton, DisclosureButton, type DisclosureButtonProps, DisclosureText, type DisclosureTextProps, Divider, type DividerProps, DocumentsIcon, DownloadButton, DownloadIcon, DownloadLink, EmptyState, type EmptyStateProps, ExternalLinkIcon, FileIcon, type FileLike, FileList, type FileListLabels, type FileListProps, ForceGraph, type ForceGraphEdge, type ForceGraphEdgeStyle, type ForceGraphExpandAction, type ForceGraphHandle, type ForceGraphLabels, type ForceGraphNode, type ForceGraphNodeStyle, type ForceGraphProps, type GraphHtmlExportOptions, HelpDialog, type HelpDialogProps, HelpIcon, HoverIconAction, type HoverIconActionProps, IconButton, type IconButtonProps, IconLink, type IconLinkProps, type IconProps, ImageIcon, ImageLightbox, type ImageLightboxProps, InfoIcon, Input, LayersIcon, MAX_PURPOSE_FIELD, MAX_PURPOSE_HEADER, Menu, MenuItem, type MenuItemProps, type MenuProps, type MenuRenderContext, type MenuTriggerProps, MicButton, MicIcon, MoreIcon, MoveDownButton, MoveUpButton, NewButton, PURPOSE_HEADER, PURPOSE_REQUIRED_STATUS, PageHeader, type PageHeaderProps, PaperclipIcon, PencilIcon, PlayButton, PlayIcon, PlusIcon, type Purpose, PurposeBar, type PurposeBarLabels, type PurposeBarProps, PurposeError, type PurposeErrors, type PurposeFieldError, type PurposeInput, RefreshButton, RefreshIcon, RemoveButton, ReportCheckIcon, ReportIcon, SIDEBAR_STORAGE_KEY, ScrollToBottomButton, SearchButton, SearchIcon, SectionHeader, type SectionHeaderProps, Select, SelectMenu, type SelectMenuOption, type SelectMenuProps, SendButton, SendIcon, SidebarGroup, Spinner, type SpinnerProps, StatusIcon, type StatusIconProps, type StatusIconStatus, StopButton, StopIcon, StopwatchIcon, THEME_STORAGE_KEY, TagIcon, type ThemeMode, type ThemeToggleLabels, ToggleButton, type ToggleButtonProps, TrashIcon, UndoButton, UndoIcon, type UsePurposeResult, UserBubble, type UserBubbleProps, UserMenu, type UserMenuProps, VideoIcon, WarningIcon, XIcon, clearAllPurposes, clearPurpose, cn, downloadText, encodePurpose, getPurpose, isPurposeStated, mergeFiles, purposeHeaders, requestPurpose, setPurpose, subscribePurpose, toGraphHtml, toGraphJson, toGraphML, usePurpose, useStickToBottom, useTheme, validatePurpose, withPurpose };

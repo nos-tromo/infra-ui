@@ -44,6 +44,7 @@ export {
   ChevronsUpDownIcon,
   WarningIcon,
   InfoIcon,
+  HelpIcon,
   CheckIcon,
   StopwatchIcon,
   ExternalLinkIcon,
@@ -107,6 +108,7 @@ export {
   type AttachmentTileStatus,
 } from './primitives/AttachmentTile'
 export { ImageLightbox, type ImageLightboxProps } from './primitives/ImageLightbox'
+export { HelpDialog, type HelpDialogProps } from './primitives/HelpDialog'
 export { ContextMeter, type ContextMeterProps } from './primitives/ContextMeter'
 export { PageHeader, type PageHeaderProps } from './primitives/PageHeader'
 export { SectionHeader, type SectionHeaderProps } from './primitives/SectionHeader'
