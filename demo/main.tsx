@@ -41,11 +41,13 @@ import {
   SelectMenu,
   SidebarGroup,
   Spinner,
+  ScrollToBottomButton,
   SendButton,
   StopButton,
   ToggleButton,
   UndoButton,
   UserBubble,
+  useStickToBottom,
   withPurpose,
 } from '../src/index'
 import './styles.css'
@@ -205,6 +207,35 @@ const INITIAL_TILES: DemoTile[] = [
     warning: 'Sent at a reduced size',
   },
 ]
+
+function ScrollDemo() {
+  const [lines, setLines] = useState(30)
+  const { ref, onScroll, atBottom, scrollToBottom } = useStickToBottom<HTMLDivElement>(lines)
+  return (
+    <section className="space-y-3">
+      <h2 className="text-sm font-medium text-muted-foreground">Back to the latest message</h2>
+      <div className="rounded-lg border border-border">
+        <div ref={ref} onScroll={onScroll} className="h-48 space-y-2 overflow-y-auto p-4 text-sm">
+          {Array.from({ length: lines }, (_, i) => (
+            <p key={i}>Message {i + 1}</p>
+          ))}
+        </div>
+        <div className="relative">
+          {!atBottom && (
+            <ScrollToBottomButton
+              label="Scroll to the latest message"
+              onClick={() => scrollToBottom()}
+              className="absolute bottom-3 left-1/2 -translate-x-1/2"
+            />
+          )}
+        </div>
+      </div>
+      <Button variant="secondary" size="sm" onClick={() => setLines((n) => n + 1)}>
+        Add a message
+      </Button>
+    </section>
+  )
+}
 
 function Sink() {
   const [picked, setPicked] = useState<string | null>('a')
@@ -449,6 +480,10 @@ function Sink() {
             />
           </form>
         </section>
+
+        {/* Scroll up: the arrow appears and leads back; a message added meanwhile
+            is followed only from the bottom. */}
+        <ScrollDemo />
 
         {/* A stand-in backend that answers 428 until a purpose is stated:
             withPurpose asks through the bar in the header, then sends again. */}

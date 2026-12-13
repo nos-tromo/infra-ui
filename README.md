@@ -86,6 +86,8 @@ options and type-ahead) · `Menu`/`MenuItem` (the action menu) ·
 `Divider` (a boundary in a thread or list: a rule, or words between two rules) ·
 `ChatComposer` (a chat's message box: one pill with actions before and after
 the text) · `UserBubble` (what the user wrote, in the accent) ·
+`ScrollToBottomButton` with `useStickToBottom` (a chat that follows its answer,
+and the arrow back to the latest message) ·
 `AttachmentTile` (an attached file: its picture or drawn kind, its state, remove) ·
 `ImageLightbox` (one picture at full view, in a modal dialog) ·
 `ContextMeter` (how much of a budget is used, as a small ring) ·

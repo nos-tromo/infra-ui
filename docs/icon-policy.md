@@ -135,6 +135,10 @@ drawing of a value, not an icon of the set. It has one call site and no
 counterpart, so it lives in `ContextMeter.tsx` beside the glyphs kept local
 below, `aria-hidden` and in `currentColor`, with no digits and no `%` in it.
 
+`v0.30.0` adds `ArrowDownIcon` for `ScrollToBottomButton`: `ArrowLeftIcon`
+turned, shaft included. `ChevronDownIcon` would say that something unfolds; this
+travels to what is already there.
+
 An icon with more than one call site is exported **once** from `src/icons/` and
 imported everywhere, including by this package's own primitives: `CopyButton`
 and `FileList` each drew a private checkmark and cross of their own from before
@@ -185,6 +189,11 @@ takes no `danger` tint and is not the primary control.
 
 `MicButton` starts dictation. A recording is stopped with `StopButton`, not by
 this button changing its drawing.
+
+`ScrollToBottomButton` leads back to the latest message of a chat scrolled up.
+It floats over the transcript, so it is round, bordered and opaque where the
+other actions are quiet chrome, and it is there only while the view is not at
+its bottom.
 
 The remaining four actions carry no constraint beyond their name, and the choice
 between them is mechanical rather than a judgement about meaning:

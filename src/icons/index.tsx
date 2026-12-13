@@ -267,6 +267,20 @@ export const ArrowLeftIcon = ({ className = 'h-4 w-4', ...props }: IconProps) =>
 )
 
 /**
+ * Down to the end of what is on screen: the latest message of a chat.
+ *
+ * {@link ArrowLeftIcon} turned, with its shaft, rather than
+ * {@link ChevronDownIcon}: a chevron says something unfolds, and this only
+ * travels to what is already there.
+ */
+export const ArrowDownIcon = ({ className = 'h-4 w-4', ...props }: IconProps) => (
+  <svg {...base} className={className} {...props}>
+    <path d="M12 5v14" />
+    <path d="m19 12-7 7-7-7" />
+  </svg>
+)
+
+/**
  * Reasoning mode, off.
  *
  * A brain in outline: two lobes meeting at a fissure. It is the glyph chat

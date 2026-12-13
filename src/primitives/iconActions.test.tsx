@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MicIcon, PaperclipIcon } from '../icons'
+import { ArrowDownIcon, MicIcon, PaperclipIcon } from '../icons'
 import {
   AttachButton,
   DeleteButton,
@@ -14,6 +14,7 @@ import {
   PlayButton,
   RefreshButton,
   RemoveButton,
+  ScrollToBottomButton,
   SearchButton,
   SendButton,
   StopButton,
@@ -263,4 +264,28 @@ test('attach and dictate are constructive: no danger tint, and a busy one blocks
   }
   expect(onAttach).not.toHaveBeenCalled()
   expect(onMic).not.toHaveBeenCalled()
+})
+
+test('scroll to bottom is a round button that covers the text it floats over', async () => {
+  const onClick = vi.fn()
+  render(
+    <ScrollToBottomButton
+      label="Scroll to the latest message"
+      className="absolute bottom-3"
+      onClick={onClick}
+    />,
+  )
+  const button = screen.getByRole('button', { name: 'Scroll to the latest message' })
+  expect(button).toHaveAttribute('title', 'Scroll to the latest message')
+  expect(button.querySelector('svg')!.innerHTML).toBe(
+    render(<ArrowDownIcon />).container.querySelector('svg')!.innerHTML,
+  )
+  // It lies on the transcript, so a see-through background would leave the
+  // arrow unreadable on the words behind it.
+  expect(button).toHaveClass('rounded-full', 'bg-background', 'border')
+  expect(button).not.toHaveClass('bg-muted')
+  // Where it floats is the page's.
+  expect(button).toHaveClass('absolute', 'bottom-3')
+  await userEvent.click(button)
+  expect(onClick).toHaveBeenCalledOnce()
 })
