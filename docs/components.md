@@ -3,7 +3,7 @@
 Props, keyboard maps and worked examples for the things that need more than a
 one-line description: `AppShell`, `SelectMenu`, `Menu`, where actions go
 (`SectionHeader`, `ActionBar`, `EmptyState`), the icon actions, the chat
-composer and user bubble, the divider, the context meter, the attachment tiles and the image
+composer and user bubble, the way back to a chat's latest message, the divider, the context meter, the attachment tiles and the image
 lightbox, `ForceGraph` and `PurposeBar`. The other primitives take a prop or two and are listed, with what
 each is for, in the top-level [README](../README.md#primitives), which also
 carries the install and the Tailwind wiring; this file is the detail behind it.
@@ -332,7 +332,8 @@ looking alike:
 import {
   DownloadButton, DownloadLink, NewButton, RemoveButton, DeleteButton,
   MoveUpButton, MoveDownButton, SendButton, AttachButton, MicButton, SearchButton,
-  RefreshButton, PlayButton, UndoButton, StopButton, DisclosureButton,
+  RefreshButton, PlayButton, UndoButton, StopButton, ScrollToBottomButton,
+  DisclosureButton,
 } from '@infra/ui'
 
 <DownloadButton label="Download transcript" onClick={save} />
@@ -351,6 +352,7 @@ import {
 <PlayButton label="Open player" onClick={play} />
 <UndoButton label="Undo placement" onClick={undo} />
 <StopButton label="Abort import" disabled={stopping} onClick={abort} />
+<ScrollToBottomButton label="Scroll to the latest message" onClick={() => scrollToBottom()} />
 <DisclosureButton
   expanded={open}
   controls={panelId}
@@ -393,7 +395,7 @@ The set lives in `src/icons/`, all exported: `DownloadIcon`, `PlusIcon`,
 `XIcon`, `TrashIcon`, `ChevronDownIcon`, `ChevronUpIcon`, `ChevronsUpDownIcon`,
 `WarningIcon`, `InfoIcon`, `CheckIcon`, `StopwatchIcon`, `ExternalLinkIcon`,
 `ReportIcon`/`ReportCheckIcon`, `SendIcon`, `SearchIcon`, `RefreshIcon`,
-`ArrowLeftIcon`, `BrainIcon`/`BrainActiveIcon`, `PlayIcon`, `LayersIcon`,
+`ArrowLeftIcon`, `ArrowDownIcon`, `BrainIcon`/`BrainActiveIcon`, `PlayIcon`, `LayersIcon`,
 `DocumentsIcon`, `ImageIcon`, `FileIcon`, `VideoIcon`, `AudioIcon`, `TagIcon`, `UndoIcon`, `StopIcon`, `PaperclipIcon`, `MicIcon`, `MoreIcon`, `PencilIcon`. They are inline SVG, `currentColor`, `aria-hidden`, sized by
 the caller. Adding one is covered by
 [icon-policy.md](icon-policy.md#icons-are-drawn-never-typed).
@@ -543,6 +545,55 @@ holds in both themes (often the light theme's accent).
   --app-bubble: hsl(217 91% 45%); /* white is ~6:1 here, ~3.6:1 on the dark accent (60%) */
 }
 ```
+
+## Back to the latest message
+
+A chat follows the answer being written only while the user is at its bottom;
+who scrolls up to read is left there. `useStickToBottom` keeps that rule, and
+`ScrollToBottomButton` is the way back: a round arrow over the transcript, shown
+only while the view is not at its bottom.
+
+```tsx
+const { ref, onScroll, atBottom, scrollToBottom } = useStickToBottom<HTMLDivElement>(turns)
+
+<div ref={ref} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto">
+  {/* the messages */}
+</div>
+<div className="relative">
+  {!atBottom && (
+    <ScrollToBottomButton
+      label={t('chat.scroll_to_bottom')}
+      onClick={() => scrollToBottom()}
+      className="absolute bottom-3 left-1/2 -translate-x-1/2"
+    />
+  )}
+</div>
+{/* the composer */}
+```
+
+The wrapper after the transcript has no height: it only anchors the button
+above whatever follows, so the button neither scrolls with the messages nor
+moves the composer.
+
+`useStickToBottom(dep)` takes the value that changes whenever content is
+appended, and returns:
+
+| Field            | What it is                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `ref`            | For the scrollable element                                                                    |
+| `onScroll`       | Its scroll handler                                                                            |
+| `atBottom`       | Whether the view is within 40px of the bottom, or on its way there; `true` at first           |
+| `scrollToBottom` | Goes to the bottom and follows again: `()` glides, `('instant')` jumps                        |
+
+- **A click glides.** `atBottom` is true at once, so the button leaves, and an
+  answer streamed meanwhile is followed. A glide the user stops or turns back
+  leaves the view where it is, and the button returns. It jumps under
+  `prefers-reduced-motion: reduce`.
+- **Sending jumps.** A message sent while scrolled up should be seen: call
+  `scrollToBottom('instant')` when a turn starts. It sets no state, so a layout
+  effect may call it.
+- Content that grows without a new `dep`, such as an opened disclosure, is
+  noticed at the next scroll.
 
 ## Context meter
 

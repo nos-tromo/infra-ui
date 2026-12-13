@@ -360,6 +360,17 @@ declare const UndoButton: react.ForwardRefExoticComponent<ActionButtonProps & re
  * @returns The stop button.
  */
 declare const StopButton: react.ForwardRefExoticComponent<ActionButtonProps & react.RefAttributes<HTMLButtonElement>>;
+/**
+ * Back down to the latest message of a chat scrolled up.
+ *
+ * Shown only while the view is not at its bottom, floating over the transcript:
+ * round, bordered and opaque, so the text behind it does not show through. The
+ * page places it (`className`), and `useStickToBottom` says when it is due.
+ *
+ * @param props - `label` names where it leads.
+ * @returns The scroll button.
+ */
+declare const ScrollToBottomButton: react.ForwardRefExoticComponent<ActionButtonProps & react.RefAttributes<HTMLButtonElement>>;
 interface DisclosureButtonProps extends ActionButtonProps {
     /** Whether the section this controls is open. Drives the rotation and `aria-expanded`. */
     expanded: boolean;
@@ -509,6 +520,14 @@ declare const RefreshIcon: ({ className, ...props }: IconProps) => react.JSX.Ele
  * that goes back still has to say what it goes back to.
  */
 declare const ArrowLeftIcon: ({ className, ...props }: IconProps) => react.JSX.Element;
+/**
+ * Down to the end of what is on screen: the latest message of a chat.
+ *
+ * {@link ArrowLeftIcon} turned, with its shaft, rather than
+ * {@link ChevronDownIcon}: a chevron says something unfolds, and this only
+ * travels to what is already there.
+ */
+declare const ArrowDownIcon: ({ className, ...props }: IconProps) => react.JSX.Element;
 /**
  * Reasoning mode, off.
  *
@@ -1117,6 +1136,35 @@ type UserBubbleProps = HTMLAttributes<HTMLDivElement>;
  * opacity, e.g. `border-bubble-foreground/30 bg-bubble-foreground/15`.
  */
 declare function UserBubble({ className, ...props }: UserBubbleProps): react.JSX.Element;
+
+/**
+ * Keep a scroll container pinned to its bottom edge while content grows, and
+ * say when it is not there, for a button that leads back.
+ *
+ * The container follows new content (streamed chat tokens) only while the user
+ * is at the bottom: scrolling up to read detaches it, scrolling back down or
+ * `scrollToBottom` re-attaches it. Put `ref` and `onScroll` on the scrollable
+ * element, and pass as `dep` the value whose changes should be followed.
+ *
+ * `scrollToBottom()` glides, for a click: `atBottom` is true from that moment,
+ * so the button leaves at once, and the positions passed on the way do not
+ * detach. A glide that ends short of the bottom, stopped or turned back by the
+ * user, leaves the view detached. (Chrome finishes a glide over a mouse wheel.)
+ * It jumps where the user asked for reduced motion.
+ * `scrollToBottom('instant')` jumps, for what the app does itself, such as a
+ * message sent while scrolled up. It sets no state, so an effect may call it;
+ * the scroll event it causes updates `atBottom`.
+ *
+ * @param dep - Changes whenever content is appended (the turns array, say).
+ * @returns `ref` and `onScroll` for the scrollable element, `atBottom`, and
+ *   `scrollToBottom`.
+ */
+declare function useStickToBottom<T extends HTMLElement>(dep: unknown): {
+    ref: react.RefObject<T | null>;
+    onScroll: () => void;
+    atBottom: boolean;
+    scrollToBottom: (behavior?: "smooth" | "instant") => void;
+};
 
 type AttachmentKind = 'image' | 'document' | 'video' | 'audio';
 type AttachmentTileStatus = 'uploading' | 'processing' | 'ready' | 'failed' | 'expired';
@@ -1902,4 +1950,4 @@ declare namespace PurposeBar {
     var displayName: string;
 }
 
-export { ActionBar, AppHeader, type AppHeaderProps, AppShell, type AppShellProps, ArrowLeftIcon, AttachButton, type AttachmentKind, AttachmentTile, type AttachmentTileProps, type AttachmentTileStatus, AudioIcon, Badge, type BadgeProps, Banner, type BannerProps, BrainActiveIcon, BrainIcon, Button, type ButtonProps, Card, type CardProps, ChatComposer, type ChatComposerProps, CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon, ContextMeter, type ContextMeterProps, CopyButton, type CopyButtonProps, CycleButton, type CycleButtonOption, type CycleButtonProps, DeleteButton, DisclosureButton, type DisclosureButtonProps, DisclosureText, type DisclosureTextProps, Divider, type DividerProps, DocumentsIcon, DownloadButton, DownloadIcon, DownloadLink, EmptyState, type EmptyStateProps, ExternalLinkIcon, FileIcon, type FileLike, FileList, type FileListLabels, type FileListProps, ForceGraph, type ForceGraphEdge, type ForceGraphEdgeStyle, type ForceGraphExpandAction, type ForceGraphHandle, type ForceGraphLabels, type ForceGraphNode, type ForceGraphNodeStyle, type ForceGraphProps, type GraphHtmlExportOptions, HoverIconAction, type HoverIconActionProps, IconButton, type IconButtonProps, IconLink, type IconLinkProps, type IconProps, ImageIcon, ImageLightbox, type ImageLightboxProps, InfoIcon, Input, LayersIcon, MAX_PURPOSE_FIELD, MAX_PURPOSE_HEADER, Menu, MenuItem, type MenuItemProps, type MenuProps, type MenuRenderContext, type MenuTriggerProps, MicButton, MicIcon, MoreIcon, MoveDownButton, MoveUpButton, NewButton, PURPOSE_HEADER, PURPOSE_REQUIRED_STATUS, PageHeader, type PageHeaderProps, PaperclipIcon, PencilIcon, PlayButton, PlayIcon, PlusIcon, type Purpose, PurposeBar, type PurposeBarLabels, type PurposeBarProps, PurposeError, type PurposeErrors, type PurposeFieldError, type PurposeInput, RefreshButton, RefreshIcon, RemoveButton, ReportCheckIcon, ReportIcon, SIDEBAR_STORAGE_KEY, SearchButton, SearchIcon, SectionHeader, type SectionHeaderProps, Select, SelectMenu, type SelectMenuOption, type SelectMenuProps, SendButton, SendIcon, SidebarGroup, Spinner, type SpinnerProps, StatusIcon, type StatusIconProps, type StatusIconStatus, StopButton, StopIcon, StopwatchIcon, THEME_STORAGE_KEY, TagIcon, type ThemeMode, type ThemeToggleLabels, ToggleButton, type ToggleButtonProps, TrashIcon, UndoButton, UndoIcon, type UsePurposeResult, UserBubble, type UserBubbleProps, UserMenu, type UserMenuProps, VideoIcon, WarningIcon, XIcon, clearAllPurposes, clearPurpose, cn, downloadText, encodePurpose, getPurpose, isPurposeStated, mergeFiles, purposeHeaders, requestPurpose, setPurpose, subscribePurpose, toGraphHtml, toGraphJson, toGraphML, usePurpose, useTheme, validatePurpose, withPurpose };
+export { ActionBar, AppHeader, type AppHeaderProps, AppShell, type AppShellProps, ArrowDownIcon, ArrowLeftIcon, AttachButton, type AttachmentKind, AttachmentTile, type AttachmentTileProps, type AttachmentTileStatus, AudioIcon, Badge, type BadgeProps, Banner, type BannerProps, BrainActiveIcon, BrainIcon, Button, type ButtonProps, Card, type CardProps, ChatComposer, type ChatComposerProps, CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon, ContextMeter, type ContextMeterProps, CopyButton, type CopyButtonProps, CycleButton, type CycleButtonOption, type CycleButtonProps, DeleteButton, DisclosureButton, type DisclosureButtonProps, DisclosureText, type DisclosureTextProps, Divider, type DividerProps, DocumentsIcon, DownloadButton, DownloadIcon, DownloadLink, EmptyState, type EmptyStateProps, ExternalLinkIcon, FileIcon, type FileLike, FileList, type FileListLabels, type FileListProps, ForceGraph, type ForceGraphEdge, type ForceGraphEdgeStyle, type ForceGraphExpandAction, type ForceGraphHandle, type ForceGraphLabels, type ForceGraphNode, type ForceGraphNodeStyle, type ForceGraphProps, type GraphHtmlExportOptions, HoverIconAction, type HoverIconActionProps, IconButton, type IconButtonProps, IconLink, type IconLinkProps, type IconProps, ImageIcon, ImageLightbox, type ImageLightboxProps, InfoIcon, Input, LayersIcon, MAX_PURPOSE_FIELD, MAX_PURPOSE_HEADER, Menu, MenuItem, type MenuItemProps, type MenuProps, type MenuRenderContext, type MenuTriggerProps, MicButton, MicIcon, MoreIcon, MoveDownButton, MoveUpButton, NewButton, PURPOSE_HEADER, PURPOSE_REQUIRED_STATUS, PageHeader, type PageHeaderProps, PaperclipIcon, PencilIcon, PlayButton, PlayIcon, PlusIcon, type Purpose, PurposeBar, type PurposeBarLabels, type PurposeBarProps, PurposeError, type PurposeErrors, type PurposeFieldError, type PurposeInput, RefreshButton, RefreshIcon, RemoveButton, ReportCheckIcon, ReportIcon, SIDEBAR_STORAGE_KEY, ScrollToBottomButton, SearchButton, SearchIcon, SectionHeader, type SectionHeaderProps, Select, SelectMenu, type SelectMenuOption, type SelectMenuProps, SendButton, SendIcon, SidebarGroup, Spinner, type SpinnerProps, StatusIcon, type StatusIconProps, type StatusIconStatus, StopButton, StopIcon, StopwatchIcon, THEME_STORAGE_KEY, TagIcon, type ThemeMode, type ThemeToggleLabels, ToggleButton, type ToggleButtonProps, TrashIcon, UndoButton, UndoIcon, type UsePurposeResult, UserBubble, type UserBubbleProps, UserMenu, type UserMenuProps, VideoIcon, WarningIcon, XIcon, clearAllPurposes, clearPurpose, cn, downloadText, encodePurpose, getPurpose, isPurposeStated, mergeFiles, purposeHeaders, requestPurpose, setPurpose, subscribePurpose, toGraphHtml, toGraphJson, toGraphML, usePurpose, useStickToBottom, useTheme, validatePurpose, withPurpose };

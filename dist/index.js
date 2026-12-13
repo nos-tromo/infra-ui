@@ -295,6 +295,10 @@ var ArrowLeftIcon = ({ className = "h-4 w-4", ...props }) => /* @__PURE__ */ jsx
   /* @__PURE__ */ jsx8("path", { d: "M19 12H5" }),
   /* @__PURE__ */ jsx8("path", { d: "m12 19-7-7 7-7" })
 ] });
+var ArrowDownIcon = ({ className = "h-4 w-4", ...props }) => /* @__PURE__ */ jsxs2("svg", { ...base, className, ...props, children: [
+  /* @__PURE__ */ jsx8("path", { d: "M12 5v14" }),
+  /* @__PURE__ */ jsx8("path", { d: "m19 12-7 7-7-7" })
+] });
 var BrainIcon = ({ className = "h-4 w-4", ...props }) => /* @__PURE__ */ jsxs2("svg", { ...base, className, ...props, children: [
   /* @__PURE__ */ jsx8("path", { d: "M12 5a3 3 0 1 0-5.9.6A3 3 0 0 0 4 9.5a3 3 0 0 0 .5 5A3 3 0 0 0 7 19a3 3 0 0 0 5-1.5" }),
   /* @__PURE__ */ jsx8("path", { d: "M12 5a3 3 0 1 1 5.9.6A3 3 0 0 1 20 9.5a3 3 0 0 1-.5 5A3 3 0 0 1 17 19a3 3 0 0 1-5-1.5" }),
@@ -391,6 +395,19 @@ var UndoButton = forwardRef6((props, ref) => /* @__PURE__ */ jsx9(IconButton, { 
 UndoButton.displayName = "UndoButton";
 var StopButton = forwardRef6((props, ref) => /* @__PURE__ */ jsx9(IconButton, { ref, icon: /* @__PURE__ */ jsx9(StopIcon, {}), tone: "danger", ...props }));
 StopButton.displayName = "StopButton";
+var ScrollToBottomButton = forwardRef6(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx9(
+    IconButton,
+    {
+      ref,
+      icon: /* @__PURE__ */ jsx9(ArrowDownIcon, {}),
+      variant: "secondary",
+      className: cn("rounded-full bg-background shadow-sm", className),
+      ...props
+    }
+  )
+);
+ScrollToBottomButton.displayName = "ScrollToBottomButton";
 var DisclosureButton = forwardRef6(
   ({ expanded, controls, ...props }, ref) => /* @__PURE__ */ jsx9(
     IconButton,
@@ -1327,8 +1344,65 @@ function UserBubble({ className, ...props }) {
   );
 }
 
+// src/scroll/useStickToBottom.ts
+import { useCallback, useLayoutEffect, useRef as useRef4, useState as useState4 } from "react";
+var PIN_THRESHOLD_PX = 40;
+function canGlide(el) {
+  return typeof el.scrollTo === "function" && typeof window.matchMedia === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function useStickToBottom(dep) {
+  const ref = useRef4(null);
+  const pinnedRef = useRef4(true);
+  const glidingRef = useRef4(false);
+  const lastTopRef = useRef4(0);
+  const [atBottom, setAtBottom] = useState4(true);
+  const onScroll = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight <= PIN_THRESHOLD_PX;
+    if (glidingRef.current) {
+      const turnedBack = el.scrollTop < lastTopRef.current;
+      lastTopRef.current = el.scrollTop;
+      if (!near && !turnedBack) return;
+      glidingRef.current = false;
+    }
+    pinnedRef.current = near;
+    setAtBottom(near);
+  }, []);
+  const scrollToBottom = useCallback(
+    (behavior = "smooth") => {
+      const el = ref.current;
+      if (!el) return;
+      pinnedRef.current = true;
+      if (behavior === "smooth") setAtBottom(true);
+      if (behavior === "instant" || !canGlide(el)) {
+        glidingRef.current = false;
+        el.scrollTop = el.scrollHeight;
+        return;
+      }
+      glidingRef.current = true;
+      lastTopRef.current = el.scrollTop;
+      el.addEventListener(
+        "scrollend",
+        () => {
+          glidingRef.current = false;
+          onScroll();
+        },
+        { once: true }
+      );
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    },
+    [onScroll]
+  );
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (el && pinnedRef.current) el.scrollTop = el.scrollHeight;
+  }, [dep]);
+  return { ref, onScroll, atBottom, scrollToBottom };
+}
+
 // src/primitives/AttachmentTile.tsx
-import { useId as useId3, useState as useState4 } from "react";
+import { useId as useId3, useState as useState5 } from "react";
 import { cva as cva4 } from "class-variance-authority";
 import { Fragment as Fragment4, jsx as jsx24, jsxs as jsxs11 } from "react/jsx-runtime";
 var KIND_ICONS = {
@@ -1379,7 +1453,7 @@ function AttachmentTile({
   const markerId = `${id}-status`;
   const detailId = `${id}-detail`;
   const warningId = `${id}-warning`;
-  const [failedUrl, setFailedUrl] = useState4();
+  const [failedUrl, setFailedUrl] = useState5();
   const isImage = kind === "image";
   const picture = isImage && status !== "expired" && thumbnailUrl && failedUrl !== thumbnailUrl ? thumbnailUrl : void 0;
   const busy = status === "uploading" || status === "processing";
@@ -1520,8 +1594,8 @@ AttachmentTile.displayName = "AttachmentTile";
 
 // src/primitives/ImageLightbox.tsx
 import {
-  useLayoutEffect,
-  useRef as useRef4
+  useLayoutEffect as useLayoutEffect2,
+  useRef as useRef5
 } from "react";
 import { createPortal } from "react-dom";
 import { jsx as jsx25, jsxs as jsxs12 } from "react/jsx-runtime";
@@ -1535,10 +1609,10 @@ function OpenImageLightbox({
   downloadLabel = "Download",
   onDownload
 }) {
-  const dialogRef = useRef4(null);
-  const stageRef = useRef4(null);
-  const closeRef = useRef4(null);
-  useLayoutEffect(() => {
+  const dialogRef = useRef5(null);
+  const stageRef = useRef5(null);
+  const closeRef = useRef5(null);
+  useLayoutEffect2(() => {
     const active = document.activeElement;
     const returnFocus = active instanceof HTMLElement && active !== document.body ? active : null;
     const dialog = dialogRef.current;
@@ -1754,7 +1828,7 @@ function EmptyState({ action, className, children, ...props }) {
 }
 
 // src/theme/useTheme.ts
-import { useSyncExternalStore, useCallback } from "react";
+import { useSyncExternalStore, useCallback as useCallback2 } from "react";
 var THEME_STORAGE_KEY = "infra-ui-theme";
 function readMode() {
   try {
@@ -1818,7 +1892,7 @@ function getServerSnapshot() {
 }
 function useTheme() {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const cycle = useCallback(() => {
+  const cycle = useCallback2(() => {
     const next = mode === "system" ? "light" : mode === "light" ? "dark" : "system";
     mode = next;
     try {
@@ -2176,7 +2250,7 @@ function UserMenu({
 }
 
 // src/layout/AppShell.tsx
-import { useState as useState5 } from "react";
+import { useState as useState6 } from "react";
 import { jsx as jsx33, jsxs as jsxs19 } from "react/jsx-runtime";
 var SIDEBAR_STORAGE_KEY = "infra-ui-sidebar";
 function readCollapsed() {
@@ -2200,7 +2274,7 @@ function AppShell({
   sidebarToggleLabel = "Toggle sidebar",
   children
 }) {
-  const [collapsed, setCollapsed] = useState5(readCollapsed);
+  const [collapsed, setCollapsed] = useState6(readCollapsed);
   const toggleSidebar = () => {
     setCollapsed((v) => {
       const next = !v;
@@ -2270,7 +2344,7 @@ function SidebarGroup({ label, children }) {
 }
 
 // src/graph/ForceGraph.tsx
-import { useCallback as useCallback2, useEffect as useEffect4, useImperativeHandle, useMemo, useRef as useRef5, useState as useState6 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect4, useImperativeHandle, useMemo, useRef as useRef6, useState as useState7 } from "react";
 
 // src/graph/forceSimulation.ts
 var DEFAULTS = {
@@ -2562,10 +2636,10 @@ function ForceGraph({
   const selectedIdsArr = selectedIds ?? [];
   const selectedSet = useMemo(() => new Set(selectedIdsArr), [selectedIdsArr]);
   const actionsActive = !!(expandActions && expandActions.length > 0 && onExpandAction);
-  const svgRef = useRef5(null);
-  const [minDegree, setMinDegree] = useState6(0);
-  const [spread, setSpread] = useState6(1);
-  const [isMaximized, setIsMaximized] = useState6(false);
+  const svgRef = useRef6(null);
+  const [minDegree, setMinDegree] = useState7(0);
+  const [spread, setSpread] = useState7(1);
+  const [isMaximized, setIsMaximized] = useState7(false);
   const degreeById = useMemo(() => {
     const deg = /* @__PURE__ */ new Map();
     for (const e of edges) {
@@ -2591,7 +2665,7 @@ function ForceGraph({
     const ids = new Set(visibleNodes.map((n) => n.id));
     return edges.filter((e) => ids.has(e.source) && ids.has(e.target));
   }, [edges, visibleNodes, minDegree]);
-  const positionsRef = useRef5(/* @__PURE__ */ new Map());
+  const positionsRef = useRef6(/* @__PURE__ */ new Map());
   const sim = useMemo(() => {
     const seeds = seedPositions(visibleNodes, visibleEdges, positionsRef.current, CENTER_X, CENTER_Y);
     const simNodes = visibleNodes.map((n) => {
@@ -2605,18 +2679,18 @@ function ForceGraph({
     }));
     return createForceSimulation(simNodes, simLinks, { centerX: CENTER_X, centerY: CENTER_Y });
   }, [visibleNodes, visibleEdges]);
-  const [, setFrame] = useState6(0);
-  const [view, setView] = useState6({ x: 0, y: 0, k: 1 });
-  const draggingNodeRef = useRef5(null);
-  const dragStartRef = useRef5(null);
-  const movedRef = useRef5(false);
-  const panRef = useRef5(null);
-  const panMovedRef = useRef5(false);
-  const marqueeRef = useRef5(null);
-  const [marqueeRect, setMarqueeRect] = useState6(null);
-  const rafRef = useRef5(0);
-  const runningRef = useRef5(false);
-  const runLoop = useCallback2(() => {
+  const [, setFrame] = useState7(0);
+  const [view, setView] = useState7({ x: 0, y: 0, k: 1 });
+  const draggingNodeRef = useRef6(null);
+  const dragStartRef = useRef6(null);
+  const movedRef = useRef6(false);
+  const panRef = useRef6(null);
+  const panMovedRef = useRef6(false);
+  const marqueeRef = useRef6(null);
+  const [marqueeRect, setMarqueeRect] = useState7(null);
+  const rafRef = useRef6(0);
+  const runningRef = useRef6(false);
+  const runLoop = useCallback3(() => {
     if (typeof requestAnimationFrame !== "function" || runningRef.current) return;
     runningRef.current = true;
     const step = () => {
@@ -2689,7 +2763,7 @@ function ForceGraph({
   useEffect4(() => {
     if (nodes.length === 0) setIsMaximized(false);
   }, [nodes.length]);
-  const screenToLayout = useCallback2(
+  const screenToLayout = useCallback3(
     (clientX, clientY) => {
       const svg = svgRef.current;
       if (!svg) return { x: 0, y: 0 };
@@ -2702,7 +2776,7 @@ function ForceGraph({
     },
     [view]
   );
-  const setSvgRef = useCallback2((svg) => {
+  const setSvgRef = useCallback3((svg) => {
     svgRef.current = svg;
     if (!svg) return;
     const onWheel = (e) => {
@@ -2726,7 +2800,7 @@ function ForceGraph({
       svgRef.current = null;
     };
   }, []);
-  const zoomBy = useCallback2((factor) => {
+  const zoomBy = useCallback3((factor) => {
     setView((v) => {
       const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, v.k * factor));
       const lx = (CENTER_X - v.x) / v.k;
@@ -2734,7 +2808,7 @@ function ForceGraph({
       return { k, x: CENTER_X - lx * k, y: CENTER_Y - ly * k };
     });
   }, []);
-  const fitToView = useCallback2(() => {
+  const fitToView = useCallback3(() => {
     const simNodes = sim.nodes;
     if (simNodes.length === 0) return;
     const PAD = 24;
@@ -2759,12 +2833,12 @@ function ForceGraph({
     const cy = (minY + maxY) / 2;
     setView({ k, x: CENTER_X - cx * k, y: CENTER_Y - cy * k });
   }, [sim]);
-  const resetControls = useCallback2(() => {
+  const resetControls = useCallback3(() => {
     setMinDegree(0);
     setSpread(1);
     setView({ x: 0, y: 0, k: 1 });
   }, []);
-  const onBackgroundPointerDown = useCallback2(
+  const onBackgroundPointerDown = useCallback3(
     (e) => {
       e.currentTarget.setPointerCapture?.(e.pointerId);
       if (e.shiftKey) {
@@ -2778,7 +2852,7 @@ function ForceGraph({
     },
     [view, screenToLayout]
   );
-  const onBackgroundPointerMove = useCallback2(
+  const onBackgroundPointerMove = useCallback3(
     (e) => {
       const marquee = marqueeRef.current;
       if (marquee) {
@@ -2806,7 +2880,7 @@ function ForceGraph({
     },
     [screenToLayout]
   );
-  const onBackgroundPointerUp = useCallback2(
+  const onBackgroundPointerUp = useCallback3(
     (e) => {
       e.currentTarget.releasePointerCapture?.(e.pointerId);
       if (marqueeRef.current) {
@@ -2832,7 +2906,7 @@ function ForceGraph({
     },
     [onSelectionChange, marqueeRect, selectedIdsArr, sim]
   );
-  const onBackgroundPointerCancel = useCallback2(
+  const onBackgroundPointerCancel = useCallback3(
     (e) => {
       e.currentTarget.releasePointerCapture?.(e.pointerId);
       if (marqueeRef.current) {
@@ -2844,7 +2918,7 @@ function ForceGraph({
     },
     []
   );
-  const onNodePointerDown = useCallback2(
+  const onNodePointerDown = useCallback3(
     (e, id) => {
       e.stopPropagation();
       e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -2858,7 +2932,7 @@ function ForceGraph({
     },
     [runLoop, screenToLayout, sim]
   );
-  const onNodePointerMove = useCallback2(
+  const onNodePointerMove = useCallback3(
     (e, id) => {
       if (draggingNodeRef.current !== id) return;
       const start = dragStartRef.current;
@@ -2872,7 +2946,7 @@ function ForceGraph({
     },
     [runLoop, screenToLayout, sim]
   );
-  const onNodePointerUp = useCallback2(
+  const onNodePointerUp = useCallback3(
     (e, id) => {
       ;
       e.currentTarget.releasePointerCapture?.(e.pointerId);
@@ -2883,7 +2957,7 @@ function ForceGraph({
     },
     [sim]
   );
-  const onNodePointerCancel = useCallback2(
+  const onNodePointerCancel = useCallback3(
     (e, id) => {
       ;
       e.currentTarget.releasePointerCapture?.(e.pointerId);
@@ -2894,7 +2968,7 @@ function ForceGraph({
     },
     [sim]
   );
-  const handleSelect = useCallback2(
+  const handleSelect = useCallback3(
     (id, shiftKey) => {
       if (movedRef.current) {
         movedRef.current = false;
@@ -3527,27 +3601,27 @@ function downloadText(filename, text, mimeType) {
 }
 
 // src/purpose/usePurpose.ts
-import { useCallback as useCallback3, useSyncExternalStore as useSyncExternalStore2 } from "react";
+import { useCallback as useCallback4, useSyncExternalStore as useSyncExternalStore2 } from "react";
 function usePurpose(scope) {
-  const subscribe2 = useCallback3(
+  const subscribe2 = useCallback4(
     (onChange) => subscribePurpose(scope, onChange),
     [scope]
   );
-  const snapshot = useCallback3(() => getPurpose(scope), [scope]);
+  const snapshot = useCallback4(() => getPurpose(scope), [scope]);
   const purpose = useSyncExternalStore2(subscribe2, snapshot, () => null);
-  const set = useCallback3((input) => setPurpose(scope, input), [scope]);
-  const clear = useCallback3(() => clearPurpose(scope), [scope]);
+  const set = useCallback4((input) => setPurpose(scope, input), [scope]);
+  const clear = useCallback4(() => clearPurpose(scope), [scope]);
   return { purpose, setPurpose: set, clearPurpose: clear };
 }
 
 // src/purpose/PurposeBar.tsx
 import {
-  useCallback as useCallback4,
+  useCallback as useCallback5,
   useEffect as useEffect5,
   useId as useId4,
-  useLayoutEffect as useLayoutEffect2,
-  useRef as useRef6,
-  useState as useState7,
+  useLayoutEffect as useLayoutEffect3,
+  useRef as useRef7,
+  useState as useState8,
   useSyncExternalStore as useSyncExternalStore3
 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
@@ -3625,7 +3699,7 @@ function PurposeField({
 function PurposeBar({ scope, required = false, labels, className }) {
   const L = { ...DEFAULT_LABELS2, ...labels };
   const { purpose } = usePurpose(scope);
-  const subscribeRequested = useCallback4(
+  const subscribeRequested = useCallback5(
     (watcher) => subscribePurposeRequest(scope, watcher),
     [scope]
   );
@@ -3634,17 +3708,17 @@ function PurposeBar({ scope, required = false, labels, className }) {
     () => isPurposeRequested(scope),
     () => false
   );
-  const [open, setOpen] = useState7(false);
-  const [draft, setDraft] = useState7({ caseRef: "", reason: "" });
-  const [attempted, setAttempted] = useState7(false);
-  const openRef = useRef6(false);
-  const triggerRef = useRef6(null);
-  const dialogRef = useRef6(null);
-  const caseRefInput = useRef6(null);
-  const reasonInput = useRef6(null);
-  const returnFocus = useRef6(null);
+  const [open, setOpen] = useState8(false);
+  const [draft, setDraft] = useState8({ caseRef: "", reason: "" });
+  const [attempted, setAttempted] = useState8(false);
+  const openRef = useRef7(false);
+  const triggerRef = useRef7(null);
+  const dialogRef = useRef7(null);
+  const caseRefInput = useRef7(null);
+  const reasonInput = useRef7(null);
+  const returnFocus = useRef7(null);
   const id = useId4();
-  const show = useCallback4(() => {
+  const show = useCallback5(() => {
     if (openRef.current) return;
     const active = document.activeElement;
     returnFocus.current = active instanceof HTMLElement && active !== document.body ? active : null;
@@ -3658,7 +3732,7 @@ function PurposeBar({ scope, required = false, labels, className }) {
     () => registerPurposeEditor(scope, { open: show, isOpen: () => openRef.current }),
     [scope, show]
   );
-  useLayoutEffect2(() => {
+  useLayoutEffect3(() => {
     if (!open) return;
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
@@ -3818,6 +3892,7 @@ export {
   ActionBar,
   AppHeader,
   AppShell,
+  ArrowDownIcon,
   ArrowLeftIcon,
   AttachButton,
   AttachmentTile,
@@ -3883,6 +3958,7 @@ export {
   ReportCheckIcon,
   ReportIcon,
   SIDEBAR_STORAGE_KEY,
+  ScrollToBottomButton,
   SearchButton,
   SearchIcon,
   SectionHeader,
@@ -3923,6 +3999,7 @@ export {
   toGraphJson,
   toGraphML,
   usePurpose,
+  useStickToBottom,
   useTheme,
   validatePurpose,
   withPurpose

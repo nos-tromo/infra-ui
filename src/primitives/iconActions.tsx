@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import { cn } from '../cn'
 import {
+  ArrowDownIcon,
   ChevronDownIcon,
   ChevronUpIcon,
   DownloadIcon,
@@ -251,6 +252,29 @@ export const StopButton = forwardRef<HTMLButtonElement, ActionButtonProps>((prop
   <IconButton ref={ref} icon={<StopIcon />} tone="danger" {...props} />
 ))
 StopButton.displayName = 'StopButton'
+
+/**
+ * Back down to the latest message of a chat scrolled up.
+ *
+ * Shown only while the view is not at its bottom, floating over the transcript:
+ * round, bordered and opaque, so the text behind it does not show through. The
+ * page places it (`className`), and `useStickToBottom` says when it is due.
+ *
+ * @param props - `label` names where it leads.
+ * @returns The scroll button.
+ */
+export const ScrollToBottomButton = forwardRef<HTMLButtonElement, ActionButtonProps>(
+  ({ className, ...props }, ref) => (
+    <IconButton
+      ref={ref}
+      icon={<ArrowDownIcon />}
+      variant="secondary"
+      className={cn('rounded-full bg-background shadow-sm', className)}
+      {...props}
+    />
+  ),
+)
+ScrollToBottomButton.displayName = 'ScrollToBottomButton'
 
 export interface DisclosureButtonProps extends ActionButtonProps {
   /** Whether the section this controls is open. Drives the rotation and `aria-expanded`. */

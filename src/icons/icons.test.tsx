@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import {
+  ArrowDownIcon,
   ArrowLeftIcon,
   AudioIcon,
   BrainActiveIcon,
@@ -55,6 +56,7 @@ const ICONS = {
   SearchIcon,
   RefreshIcon,
   ArrowLeftIcon,
+  ArrowDownIcon,
   BrainIcon,
   BrainActiveIcon,
   PlayIcon,
@@ -193,6 +195,17 @@ test('the back arrow is a full arrow, not a chevron', () => {
   // page. The shaft is what carries that difference.
   expect(back.querySelectorAll('path')).toHaveLength(2)
   expect(chevron.querySelectorAll('path')).toHaveLength(1)
+})
+
+test('the down arrow is the back arrow turned, not the disclosure chevron', () => {
+  const { container: down } = render(<ArrowDownIcon />)
+  const { container: chevron } = render(<ChevronDownIcon />)
+  // It travels to the end of what is already on screen; a chevron would say
+  // that something unfolds. The shaft carries that difference here too.
+  expect(down.querySelectorAll('path')).toHaveLength(2)
+  expect(down.querySelector('svg')!.innerHTML).not.toContain(
+    chevron.querySelector('path')!.getAttribute('d')!,
+  )
 })
 
 test('play is one closed triangle, not the send plane or a chevron', () => {

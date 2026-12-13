@@ -30,6 +30,7 @@ export {
   PlayButton,
   UndoButton,
   StopButton,
+  ScrollToBottomButton,
   DisclosureButton,
   type DisclosureButtonProps,
 } from './primitives/iconActions'
@@ -52,6 +53,7 @@ export {
   SearchIcon,
   RefreshIcon,
   ArrowLeftIcon,
+  ArrowDownIcon,
   BrainIcon,
   BrainActiveIcon,
   PlayIcon,
@@ -97,6 +99,7 @@ export { Banner, type BannerProps } from './primitives/Banner'
 export { Divider, type DividerProps } from './primitives/Divider'
 export { ChatComposer, type ChatComposerProps } from './primitives/ChatComposer'
 export { UserBubble, type UserBubbleProps } from './primitives/UserBubble'
+export { useStickToBottom } from './scroll/useStickToBottom'
 export {
   AttachmentTile,
   type AttachmentKind,
