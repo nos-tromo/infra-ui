@@ -64,7 +64,7 @@ The app-wide chrome — collapsible sidebar, home link, theme toggle, and
 ```
 
 Sidebar composition, the header-only shell (Nextext, translator), the
-`headerActions` slot and the full worked example:
+`headerActions` and `help` slots and the full worked example:
 [components.md](docs/components.md#appshell).
 
 ## Primitives
@@ -91,6 +91,7 @@ and the arrow back to the latest message) ·
 `AttachmentTile` (an attached file: its picture or drawn kind, its state, remove) ·
 `ImageLightbox` (one picture at full view, in a modal dialog) ·
 `ContextMeter` (how much of a budget is used, as a small ring) ·
+`HelpDialog` (an app's user guide: the header's question mark and its dialog) ·
 `StatusIcon` (one job's state, drawn) ·
 `IconButton`/`IconLink` · `HoverIconAction` (the same icon button, kept invisible
 until its `.group` row is hovered or focused) · the named icon actions

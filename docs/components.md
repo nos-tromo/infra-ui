@@ -4,7 +4,7 @@ Props, keyboard maps and worked examples for the things that need more than a
 one-line description: `AppShell`, `SelectMenu`, `Menu`, where actions go
 (`SectionHeader`, `ActionBar`, `EmptyState`), the icon actions, the chat
 composer and user bubble, the way back to a chat's latest message, the divider, the context meter, the attachment tiles and the image
-lightbox, `ForceGraph` and `PurposeBar`. The other primitives take a prop or two and are listed, with what
+lightbox, the user guide, `ForceGraph` and `PurposeBar`. The other primitives take a prop or two and are listed, with what
 each is for, in the top-level [README](../README.md#primitives), which also
 carries the install and the Tailwind wiring; this file is the detail behind it.
 Why the icons are drawn rather than typed, and what each named action means, is
@@ -56,6 +56,10 @@ group, before the theme toggle and the account menu — it is where
 width of its own: it gets only the room the chrome leaves over, so a long
 purpose truncates into it instead of squeezing the title or the toggles.
 `AppHeader` has the same slot as `actions`.
+
+`help` takes the app's user guide, a [`HelpDialog`](#helpdialog). It is a slot
+of its own, right before the theme toggle, so the question mark is in the same
+place in every app, whatever `headerActions` holds.
 
 The shell fills the viewport and the page never scrolls past it (v0.28.1): its
 root is `relative overflow-clip`, so an absolutely positioned element with no
@@ -393,7 +397,7 @@ actions rather than one — is in [icon-policy.md](icon-policy.md#what-each-acti
 
 The set lives in `src/icons/`, all exported: `DownloadIcon`, `PlusIcon`,
 `XIcon`, `TrashIcon`, `ChevronDownIcon`, `ChevronUpIcon`, `ChevronsUpDownIcon`,
-`WarningIcon`, `InfoIcon`, `CheckIcon`, `StopwatchIcon`, `ExternalLinkIcon`,
+`WarningIcon`, `InfoIcon`, `HelpIcon`, `CheckIcon`, `StopwatchIcon`, `ExternalLinkIcon`,
 `ReportIcon`/`ReportCheckIcon`, `SendIcon`, `SearchIcon`, `RefreshIcon`,
 `ArrowLeftIcon`, `ArrowDownIcon`, `BrainIcon`/`BrainActiveIcon`, `PlayIcon`, `LayersIcon`,
 `DocumentsIcon`, `ImageIcon`, `FileIcon`, `VideoIcon`, `AudioIcon`, `TagIcon`, `UndoIcon`, `StopIcon`, `PaperclipIcon`, `MicIcon`, `MoreIcon`, `PencilIcon`. They are inline SVG, `currentColor`, `aria-hidden`, sized by
@@ -902,6 +906,49 @@ closes and returns focus to the control that opened it. A click beside the
 picture closes; a click on it does not. Escape, clicks and the browser's own
 close request stop at the dialog, so one press closes one layer, as in `Menu`
 and `PurposeBar`.
+
+## HelpDialog
+
+An app's user guide: a question mark in the header and the modal dialog it
+opens. The app brings the text in its own language, the dialog brings the look.
+
+```tsx
+<AppShell
+  title="docint"
+  help={
+    <HelpDialog title={t('help.title')} closeLabel={t('help.close')}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>{guide}</ReactMarkdown>
+    </HelpDialog>
+  }
+>
+  {children}
+</AppShell>
+```
+
+| Prop         | Type        | Default        | What it does                                                          |
+| ------------ | ----------- | -------------- | --------------------------------------------------------------------- |
+| `title`      | `string`    | `'User guide'` | The button's label and tooltip, the dialog's name and its heading     |
+| `closeLabel` | `string`    | `'Close'`      | The Close button's label                                              |
+| `hash`       | `string`    | `'#help'`      | The location hash that stands for the open guide, `#` included        |
+| `children`   | `ReactNode` | required       | The guide; rendered only while it is open                             |
+
+The guide is open exactly while the location's hash is `hash`, so
+`/docint/#help` links to it. The button and Close set and remove the hash with
+`history.replaceState` and keep `history.state`: no extra step for the Back
+button, and a router keeps its position. A link to another hash inside the
+guide therefore closes it.
+
+`children` are bare elements, as a Markdown renderer makes them. The dialog
+styles `h2`, `h3`, paragraphs, lists, tables, links and inline code with the
+tokens, so the app needs no typography plugin. Start at `h2`: the dialog's
+`title` is the `h1`. Import the text into the main bundle rather than loading
+it lazily, or a tab left open over an update asks for a file that is gone.
+
+The dialog lies over the app and unmounts nothing. Keyboard: focus starts on
+Close, inside the scroller, so the arrow keys scroll the text · `Esc` closes
+and returns focus to what held it, or to the question mark. A press on the
+backdrop closes too, unlike in `PurposeBar`: there is nothing typed to lose. A
+text selection let go beside the dialog does not.
 
 ## ForceGraph
 

@@ -124,6 +124,19 @@ export const InfoIcon = ({ className = 'h-4 w-4', ...props }: IconProps) => (
 )
 
 /**
+ * How this app is used: opens its user guide.
+ *
+ * {@link InfoIcon}'s circle with a question in it. That one marks a note the
+ * page is already showing; this one is a control the user asks with.
+ */
+export const HelpIcon = ({ className = 'h-4 w-4', ...props }: IconProps) => (
+  <svg {...base} className={className} {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.2 9.3a2.8 2.8 0 0 1 5.5.8c0 1.9-2.7 2.5-2.7 4M12 17h.01" />
+  </svg>
+)
+
+/**
  * It worked, it passed, it is already in.
  *
  * The pass half of a pair whose fail half is {@link XIcon} — the two get read

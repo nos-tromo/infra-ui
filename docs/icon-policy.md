@@ -33,6 +33,11 @@ stopwatch, not a clock — this marks time _taken_, not time of day), and
 offenders under the typed-character rule: they carry emoji presentation on some
 platforms, so they can arrive full-colour beside otherwise monochrome chrome.
 
+`HelpIcon` (`v0.31.0`) shares `InfoIcon`'s circle and means something else:
+`InfoIcon` marks a note the page is already showing, `HelpIcon` is the control
+that opens the app's user guide. It belongs to `HelpDialog` in the header; a
+hint beside a field stays an `InfoIcon`.
+
 The rule binds this package's own chrome hardest, because a slip here ships to
 every app at once: `UserMenu` drew its caret as `▾` and `AppShell`/`AppHeader`
 drew the back link as `←` until `v0.14.0`, so four federation headers rendered
